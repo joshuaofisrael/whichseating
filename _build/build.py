@@ -10,6 +10,7 @@ The single index flag is INDEXABLE in _build/config.py.
 import os, sys, json, html, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config
+import venue_index
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAUNCH = config.INDEXABLE or "--launch" in sys.argv
 BASE = config.BASE_URL
@@ -154,7 +155,9 @@ def _is_thin(path):
 
 
 def page(path, title, desc, body, crumbs=None, extra_ld=None, legal=False, index=True, mod=None):
-    if _is_thin(path):
+    # Venue indexability is decided in venue_page. City and state hubs still use thin-noindex.txt.
+    rel_key = str(path).strip("/")
+    if _is_thin(path) and not rel_key.startswith("venues/"):
         index = False
     if len(title) >= 60: raise SystemExit("title %d %s" % (len(title), path))
     desc = clip(desc)
@@ -181,7 +184,12 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, legal=False, index
             break
     nav = "".join('<a href="%s"%s>%s</a>' % (p, ' aria-current="page"' if p == path else "", n) for p, n in NAV)
     robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large"
-    flag = "<!-- robots: noindex while INDEXABLE is false in _build/config.py -->" if not LAUNCH else "<!-- robots: indexable (INDEXABLE or --launch) -->"
+    if not LAUNCH:
+        flag = "<!-- robots: noindex while INDEXABLE is false in _build/config.py -->"
+    elif not index:
+        flag = "<!-- robots: noindex -->"
+    else:
+        flag = "<!-- robots: indexable (INDEXABLE or --launch) -->"
     beacon = ("<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"%s\"}'></script><!-- End Cloudflare Web Analytics -->" % config.CF_BEACON_TOKEN) if LAUNCH else "<!-- cf-beacon: added when INDEXABLE is true -->"
     # GA4 loads from consent.js only after Accept. The inline id is read by that file.
     ga = ('<script>window.WHICH_GA4_ID=%s;</script><script src="/assets/consent.js?v=1" defer></script>' % json.dumps(config.GA4_ID)) if LAUNCH else "<!-- ga4 loader is added by build.py --launch -->"
@@ -365,6 +373,62 @@ def siblings(v, n=3):
         if len(out) == n: break
     return out
 
+def _link_label(title):
+    if "-" in title or "\u2013" in title or "\u2014" in title:
+        return "the official page"
+    return title
+
+
+def _pub_paren(name):
+    if not name or "-" in name or "\u2013" in name or "\u2014" in name:
+        return ""
+    return " (" + E(name) + ")"
+
+
+def how_checked(v, up):
+    """Visible check line. List records say so. Unique pages name the official source."""
+    if up and up.get("checked_in_html"):
+        if venue_index.seating_is_current(up.get("mod")):
+            return ""
+        return '<p class="note">%s Read the sources again before you buy.</p>' % venue_index.STALE_LABEL
+    if up:
+        s = up["sources"][0]
+        stale = ""
+        if not venue_index.seating_is_current(up.get("mod")):
+            stale = '<p class="note">%s Read the sources again before you buy.</p>' % venue_index.STALE_LABEL
+        return (
+            '<h2>%s</h2>'
+            '<p>The Which Seating editorial team read <a href="%s" rel="nofollow noopener" target="_blank">%s</a>%s on %s. '
+            'The seating notes on this page quote that check. The table still uses the list retrieved %s.</p>%s'
+        ) % (
+            venue_index.CHECKED_HEADING, E(s["url"]), E(_link_label(s["title"])),
+            _pub_paren(s["publisher"]), up["verified"], config.VERIFIED, stale,
+        )
+    lists = [s for s in v["sources"] if s["role"] == "list"] or v["sources"][:1]
+    offs = [s for s in v["sources"] if s["role"] == "official"]
+    s = lists[0]
+    bits = ['<h2>%s</h2>' % venue_index.CHECKED_HEADING]
+    bits.append(
+        '<p>The Which Seating editorial team read <a href="%s" rel="nofollow noopener" target="_blank">%s</a>%s on %s. '
+        'That page supplies the capacity, the year opened, the roof label, and the home team in the table. It does not print a seating chart.</p>'
+        % (E(s["url"]), E(_link_label(s["title"])), _pub_paren(s["publisher"]), config.VERIFIED)
+    )
+    if offs:
+        o = offs[0]
+        bits.append(
+            '<p>An official page also answered on that check: <a href="%s" rel="nofollow noopener" target="_blank">%s</a>%s. '
+            'This page does not yet quote seating notes from it. Until those notes are added, treat this as a list record, not a seating guide.</p>'
+            % (E(o["url"]), E(_link_label(o["title"])), _pub_paren(o["publisher"]))
+        )
+    else:
+        bits.append('<p>An official seating page was not confirmed on that check. This page does not name sections. Treat it as a list record, not a seating guide.</p>')
+    bits.append(
+        '<p class="note">Checked on %s. %s Seating notes for this building still need an official chart.</p>'
+        % (config.VERIFIED, venue_index.LIST_RECORD_LABEL)
+    )
+    return "".join(bits)
+
+
 def venue_page(v):
     path = "/venues/%s/" % v["slug"]
     lg = leagues_of(v)[0]
@@ -390,6 +454,8 @@ def venue_page(v):
     notes = ""
     if v["notes"]:
         notes = "<h2>Sourced notes</h2>" + "".join("<p>%s</p>" % E(n) for n in v["notes"])
+    checked = how_checked(v, up)
+    indexable = bool(up) and venue_index.seating_is_current(up.get("mod"))
     sib = siblings(v)
     links = []
     for lgx in leagues_of(v):
@@ -436,8 +502,8 @@ def venue_page(v):
 <h2>More on this building</h2><p>%s</p>
 %s
 %s
-</article>''' % (E(v["name"]), BRAND, verified, chips, photo, quick, E(intro), bowl(sports_of(v)[0]),
-                 E(best_text(v)), notes + "<!--upgrade-->", E(v["name"]), table, config.VERIFIED,
+</article>''' % (E(v["name"]), venue_index.BYLINE, verified, chips, photo, quick, E(intro), bowl(sports_of(v)[0]),
+                 E(best_text(v)), checked + "<!--upgrade-->" + notes, E(v["name"]), table, config.VERIFIED,
                  " · ".join(links), (up["end"] if up else "") + faq_html(pairs), sources_html(list(v["sources"]) + (up["sources"] if up else [])))
     body = body.replace("<!--upgrade-->", up["html"] if up else "")
     if up:
@@ -463,7 +529,7 @@ def venue_page(v):
     html_out = page(path, title, desc, body, crumbs, [article(
         "Which seats are best at %s?" % v["name"], path, v["name"],
         mod=mod, published=config.PUBLISHED if mod else None,
-        image=(up.get("image") if up else None)), faq_ld(pairs)], mod=mod)
+        image=(up.get("image") if up else None)), faq_ld(pairs)], mod=mod, index=indexable)
     write(path, html_out)
 
 def card(v):
@@ -985,16 +1051,18 @@ def static_pages():
 <h2>Sourcing</h2>
 <p>A factual claim needs a source on the page. We prefer the venue's own page and public league or stadium lists. If a detail is not in those sources, we leave it out. We do not invent section numbers, shade maps, or obstructed view lists.</p>
 <h2>Byline</h2>
-<p>The byline on a guide is Which Seating, the site. It is not a personal byline. The author in our Article markup is the organization Which Seating.</p>
+<p>The byline on a venue guide is the Which Seating editorial team. It is not a personal byline. The author in our Article markup is the organization Which Seating.</p>
 <h2>Dates</h2>
 <p>datePublished is the first publication date of the page and is not taken from the build clock. dateModified changes only when the page's facts change. The "last verified" line is the date we last checked the sources.</p>
 <h2>Independence</h2>
 <p>No team, league, venue, or ticket seller pays for a listing or for a change to a page. We do not display team logos. Names are plain text so you can tell the buildings apart.</p>
 <h2>Corrections</h2>
-<p>If a venue publishes a section fact we missed, or a fact on a page is wrong, email <a href="mailto:%s">%s</a> with the page address and the source. We correct verified mistakes.</p>''' % (config.VERIFIED, config.CONTACT_EMAIL, config.CONTACT_EMAIL))
+<p>If a venue publishes a section fact we missed, or a fact on a page is wrong, email <a href="mailto:%s">%s</a> with the page address and the source. We correct verified mistakes.</p>''' % (config.VERIFIED_06, config.CONTACT_EMAIL, config.CONTACT_EMAIL),
+               mod=config.RUN_06, published=config.PUBLISHED)
+    # The first %s above is the "Last updated" date. It moved with the byline sentence.
     # editorial policy contains the email. It is a legal page. Good.
     # But "Joshua" appears in the legal line which is added by legal_wrap, and also "Joshua Israel Ventures LLC" in the first paragraph. Good.
-    body = '''<p>Which Seating is an independent guide to seats at major US stadiums and arenas. Ticket maps show every section. We answer a smaller question: where to start, and what to skip, using facts we can cite.</p>
+    body = '''<p>Which Seating is an independent guide to seats at major US stadiums and arenas. The guides are written by the Which Seating editorial team. Ticket maps show every section. We answer a smaller question: where to start, and what to skip, using facts we can cite.</p>
 <h2>What we cover</h2>
 <p>%d venues across the NFL, MLB, NBA, NHL, and major college football stadiums. A building shared by two teams has one page.</p>
 <h2>How we work</h2>
@@ -1022,13 +1090,16 @@ def static_pages():
 <p>Section numbers, shade maps, obstructed lists, accessible section numbers, and prices, unless a source on that page states them. College roof type is left out because the FBS list has no roof column. Canadian stadiums are left out of this US guide. Rogers Centre is the MLB park we skipped for that reason.</p>
 <h2>Names</h2>
 <p>We use the name on the list. Where an official page uses a 2026 name, we follow that page and say so. Reliant Stadium, Highmark Stadium, and the Utah Mammoth are examples, and each page cites the page we opened.</p>
+<h2>List records</h2>
+<p>A venue page that only swaps the name, the roof, and the capacity into one reading method is a list record. The page stays on the site. It is kept out of the search index until the editorial team adds seating notes from an official page, with the date of that check. The page says how it was checked and carries an archive label. A seating note older than %d days, measured from the as of date in the build settings, is labeled archived and dropped from the index until it is checked again.</p>
 <h2>Updates</h2>
-<p><a href="/contact/">Report an error</a> and we will re-check the source. We change the verified date when we do.</p>''' % (config.VERIFIED, config.VERIFIED)
+<p><a href="/contact/">Report an error</a> and we will re-check the source. We change the verified date when we do.</p>''' % (config.VERIFIED, config.VERIFIED, config.SEATING_MAX_AGE_DAYS)
     write("/methodology/", page("/methodology/", "Sources and Methods | Which Seating",
                                 "Where Which Seating's stadium facts come from, and what we refuse to guess.",
                                 '<article class="prose"><h1>Sources and methods</h1>%s</article>' % meth,
                                 [("/", "Home"), ("/methodology/", "Sources and methods")],
-                                [article("Sources and methods", "/methodology/")]))
+                                [article("Sources and methods", "/methodology/", mod=config.RUN_06, published=config.PUBLISHED)],
+                                mod=config.RUN_06))
     img = '''<p>Last updated %s.</p>
 <h2>Diagrams</h2>
 <p>The bowl drawing on a venue page is an original diagram. It is not a copy of a seating chart, a broadcast graphic, or a team map. The caption on that drawing links to this page.</p>
@@ -1183,6 +1254,13 @@ def main():
     import refresh_20261121 as run21
     VENUE_UPGRADES = run20.venues(next_reads, compare_box)
     VENUE_UPGRADES.update(run21.venues(next_reads, compare_box, hero_photo))
+    import refresh_20261206 as run06
+    VENUE_UPGRADES.update(run06.venues(next_reads, compare_box, hero_photo))
+    if set(VENUE_UPGRADES) != venue_index.unique_slugs():
+        raise SystemExit("upgrade slug drift")
+    for slug, block in VENUE_UPGRADES.items():
+        if block.get("mod") != venue_index.checked_dates()[slug]:
+            raise SystemExit("checked date drift " + slug)
     for v in VENUES:
         venue_page(v)
     venues_index()
