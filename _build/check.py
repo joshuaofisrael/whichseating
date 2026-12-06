@@ -13,6 +13,25 @@ import glob, os, re, sys, json, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config
+import venue_index
+_INDEXABLE = venue_index.indexable_slugs()
+
+
+def _venue_slug(rel):
+    parts = str(rel).replace("\\", "/").split("/")
+    if len(parts) == 3 and parts[0] == "venues" and parts[2] == "index.html":
+        return parts[1]
+    return None
+
+
+def _excluded_from_index(rel):
+    """True when the URL is noindex on purpose: 404, a thin hub, or a venue list record."""
+    if rel == "404.html":
+        return True
+    slug = _venue_slug(rel)
+    if slug:
+        return slug not in _INDEXABLE
+    return _thin_rel(rel)
 
 # Paths in _build/thin-noindex.txt are intentionally noindex (AdSense low-value-content fix, 20 Nov 2026).
 import os as _os
@@ -72,7 +91,11 @@ for f in files:
     if not dm: fail("nodesc " + rel)
     elif len(html.unescape(dm.group(1))) > 155: fail("desc %d %s" % (len(html.unescape(dm.group(1))), rel))
     if LAUNCH:
-        if rel != "404.html" and "noindex" in h and not _thin_rel(rel): fail("noindex " + rel)
+        slug = _venue_slug(rel)
+        if slug and slug in _INDEXABLE and "noindex" in h:
+            fail("unique venue noindex " + rel)
+        elif rel != "404.html" and "noindex" in h and not _excluded_from_index(rel):
+            fail("noindex " + rel)
         if "static.cloudflareinsights.com/beacon.min.js" not in h: fail("nobeacon " + rel)
         if 'src="/assets/consent.js' not in h: fail("noga4 " + rel)
         if 'id="cookie-settings"' not in h: fail("nocookie " + rel)
@@ -84,6 +107,14 @@ for f in files:
         if "consent.js" in h or "WHICH_GA4_ID" in h or "googletagmanager.com" in h:
             fail("preview-ga4 " + rel)
     if rel.startswith("venues/") and rel.count("/") >= 2:
+        if venue_index.CHECKED_HEADING not in h:
+            fail("nochecked " + rel)
+        if venue_index.BYLINE not in h:
+            fail("nobylines " + rel)
+        vslug = _venue_slug(rel)
+        if vslug and vslug not in _INDEXABLE:
+            if venue_index.LIST_RECORD_LABEL not in h and venue_index.STALE_LABEL not in h:
+                fail("nolabel " + rel)
         if 'class="sources"' not in h or not re.search(r'href="https?://', h[h.find('class="sources"'):]):
             fail("nosource " + rel)
         # Section numbers are allowed only on a venue page that quotes a venue's
@@ -156,7 +187,7 @@ expected = []
 for f in files:
     rel = os.path.relpath(f, ROOT)
     if rel == "404.html": continue
-    if _thin_rel(rel): continue
+    if _excluded_from_index(rel): continue
     if rel == "index.html": expected.append("https://whichseating.com/")
     else: expected.append("https://whichseating.com/" + rel[: -len("index.html")])
 if sorted(locs) != sorted(expected):

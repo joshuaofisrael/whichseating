@@ -32,6 +32,12 @@ def _clean(name, text):
         raise SystemExit("bad character in " + name)
 
 
+CHECKED = {
+    "fenway-park": config.RUN_20,
+    "wrigley-field": config.RUN_20,
+}
+
+
 def venues(next_reads, compare_box):
     out = {
         "fenway-park": _fenway(next_reads, compare_box),
@@ -42,6 +48,10 @@ def venues(next_reads, compare_box):
             _clean(slug + " " + key, block[key])
         for q, ans in block["pairs"]:
             _clean(slug + " faq", q + ans)
+        if block["mod"] != CHECKED[slug]:
+            raise SystemExit("mod drift " + slug)
+    if set(out) != set(CHECKED):
+        raise SystemExit("slug drift 20261120")
     return out
 
 

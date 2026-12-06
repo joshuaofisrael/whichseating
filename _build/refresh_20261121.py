@@ -49,6 +49,14 @@ def _src(items):
     return "".join(bits)
 
 
+CHECKED = {
+    "united-center": config.RUN_21,
+    "barclays-center": config.RUN_21,
+    "prudential-center": config.RUN_21,
+    "t-mobile-arena": config.RUN_21,
+}
+
+
 def venues(next_reads, compare_box, hero_photo):
     out = {
         "united-center": _united(next_reads, compare_box, hero_photo),
@@ -65,6 +73,10 @@ def venues(next_reads, compare_box, hero_photo):
             raise SystemExit("desc %d %s" % (len(block["desc"]), slug))
         for q, ans in block["pairs"]:
             _clean(slug + " faq", q + ans)
+        if block["mod"] != CHECKED[slug]:
+            raise SystemExit("mod drift " + slug)
+    if set(out) != set(CHECKED):
+        raise SystemExit("slug drift 20261121")
     return out
 
 

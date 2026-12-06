@@ -26,6 +26,16 @@ VERIFIED_20 = "20 Nov 2026"
 RUN_21 = "2026-11-21"
 VERIFIED_21 = "21 Nov 2026"
 
+# 6 Dec 2026 venue seating audit. Only pages whose seating notes were
+# read that day. Do not assign this as the global MODIFIED.
+RUN_06 = "2026-12-06"
+VERIFIED_06 = "6 Dec 2026"
+# Reference date for the seating note age check. Keep it on or after the
+# newest seating check. A unique seating note older than SEATING_MAX_AGE_DAYS
+# before this date is noindex and labeled archived until it is read again.
+AS_OF = "2026-12-06"
+SEATING_MAX_AGE_DAYS = 540
+
 SITE = "whichseating.com"
 BASE_URL = "https://whichseating.com/"
 BRAND = "Which Seating"
