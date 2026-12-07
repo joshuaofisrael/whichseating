@@ -48,6 +48,33 @@ FOOT = [("About", "/about/"), ("Sources and methods", "/methodology/"), ("Editor
         ("Disclaimer", "/disclaimer/"), ("Advertising disclosure", "/ad-disclosure/"),
         ("Copyright and DMCA", "/copyright/"), ("Contact", "/contact/")]
 
+# EEA (EU 27 plus Iceland, Liechtenstein, and Norway) plus the UK and Switzerland.
+# ISO 3166-1 alpha-2. The region-specific consent default must be listed first.
+GA4_CONSENT_REGION = [
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
+    "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK",
+    "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
+]
+
+def ga4_head(gid):
+    """Consent Mode v2 (advanced). gtag.js loads in the head on every visit.
+    A stored reject (localStorage whichseating_ga_consent == "no") is applied
+    before config and wins over the non-EEA granted default. Ads stay denied.
+    """
+    region = ",".join("'" + c + "'" for c in GA4_CONSENT_REGION)
+    return (
+        "<script>"
+        "window.dataLayer=window.dataLayer||[];"
+        "function gtag(){dataLayer.push(arguments);}window.gtag=gtag;"
+        "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:[%s],wait_for_update:500});"
+        "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});"
+        "(function(){var c=null;try{c=localStorage.getItem('whichseating_ga_consent');}catch(e){}if(c==='no'){gtag('consent','update',{analytics_storage:'denied'});}else if(c==='yes'){gtag('consent','update',{analytics_storage:'granted'});}})();"
+        "gtag('js',new Date());"
+        "gtag('config','%s');"
+        "</script>"
+        '<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>'
+    ) % (region, gid, gid)
+
 def url(path):
     if path in ("/", ""): return BASE
     return BASE + path.lstrip("/")
@@ -183,8 +210,10 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, legal=False, index
     robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large"
     flag = "<!-- robots: noindex while INDEXABLE is false in _build/config.py -->" if not LAUNCH else "<!-- robots: indexable (INDEXABLE or --launch) -->"
     beacon = ("<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"%s\"}'></script><!-- End Cloudflare Web Analytics -->" % config.CF_BEACON_TOKEN) if LAUNCH else "<!-- cf-beacon: added when INDEXABLE is true -->"
-    # GA4 loads from consent.js only after Accept. The inline id is read by that file.
-    ga = ('<script>window.WHICH_GA4_ID=%s;</script><script src="/assets/consent.js?v=1" defer></script>' % json.dumps(config.GA4_ID)) if LAUNCH else "<!-- ga4 loader is added by build.py --launch -->"
+    # GA4: gtag.js in the head on every launch page (Consent Mode v2, advanced).
+    # consent.js only stores the banner choice and calls consent update.
+    ga_head = ga4_head(config.GA4_ID) if (LAUNCH and config.GA4_ID) else ""
+    ga = ('<script>window.WHICH_GA4_ID=%s;</script><script src="/assets/consent.js?v=2" defer></script>' % json.dumps(config.GA4_ID)) if LAUNCH else "<!-- ga4 loader is added by build.py --launch -->"
     # AdSense account meta + head script (no ad units). Verification / readiness only.
     adsense = (
         '<meta name="google-adsense-account" content="%s">'
@@ -202,7 +231,7 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, legal=False, index
             foot_bits.append('<a href="%s">%s</a>' % (p, n))
     foot = " | ".join(foot_bits)
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{ga_head}
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
 <meta name="robots" content="{robots}">
 {flag}
@@ -1067,18 +1096,18 @@ def static_pages():
 <p>We may update these terms. The date above shows the latest version. Questions: use our <a href="/contact/">contact page</a>.</p>''' % config.VERIFIED)
     legal_wrap("/privacy/", "Privacy Policy | Which Seating", "Privacy policy",
                "Privacy policy for Which Seating (whichseating.com).",
-               '''<p>Last updated %s. This policy explains how Which Seating (whichseating.com), a trade name of Joshua Israel Ventures LLC, a Florida limited liability company, handles information.</p>
+               '''<p>Last updated 7 Dec 2026. This policy explains how Which Seating (whichseating.com), a trade name of Joshua Israel Ventures LLC, a Florida limited liability company, handles information.</p>
 <h2 id="analytics">Analytics</h2>
 <p>The public site measures visits with Cloudflare Web Analytics and Google Analytics 4 (GA4). The preview build loads neither tool.</p>
 <p>Cloudflare Web Analytics is the beacon at static.cloudflareinsights.com. It counts page views. It does not use cookies or local storage and does not track you across sites. It records aggregated information such as the page visited, referrer, browser, and country.</p>
-<p>Google Analytics 4 loads only after you accept the cookie banner. Until you choose, Consent Mode v2 defaults are denied for analytics storage, ad storage, ad user data, and ad personalization, and the Google tag is not requested. If you accept, the site loads gtag.js for the measurement ID in the build config, and Google may set analytics cookies. If you decline, the tag stays unloaded. The Cookie settings link in the footer opens that choice again. While the measurement ID is blank, accepting does not send data to Google.</p>
+<p>Google Analytics loads on every visit. The site loads gtag.js for Google Analytics 4 on each page. In the EEA, the UK, and Switzerland, analytics cookies are set only after Accept, and before that only cookieless pings are sent. Elsewhere, analytics is on by default. You can turn it off with Decline or Cookie settings, or with the Google Analytics opt-out add-on. Advertising storage stays denied. The Cookie settings link in the footer opens that choice again.</p>
 <h2>Contact</h2>
 <p>If you email us, we use your address and message only to reply, and we keep them only as long as needed. The address is on the <a href="/contact/">contact page</a>.</p>
 <h2 id="advertising">Advertising</h2>
 <p>Which Seating uses Google AdSense. Pages include the AdSense account meta tag and the AdSense script for publisher account %s. The site does not place ad units on pages yet, so you should not see display ads from this site today. When ad units go live, third party vendors including Google may use cookies to serve ads based on your prior visits to this and other websites. You can opt out of personalised advertising at <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ads Settings</a> and <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info/choices</a>. Where the law requires it (for example in the EEA, the UK, and Switzerland), we will ask for consent through a certified consent management platform before any advertising cookies are set. Authorized sellers are listed in <a href="/ads.txt">ads.txt</a>. See also our <a href="/ad-disclosure/">advertising disclosure</a>.</p>
 <h2>Google advertising cookies and your choices</h2><p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="nofollow noopener">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info/choices</a>. For more information, see <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">how Google uses information from sites or apps that use its services</a>.</p>
 <h2>Cookies</h2>
-<p>Which Seating's own pages do not set cookies. Cloudflare Web Analytics does not use cookies. Google Analytics 4 may set cookies only after you accept. When ads are shown, Google and other vendors may set advertising cookies subject to the consent rules above. You can decline analytics, change that choice from Cookie settings, or block cookies in your browser. The guides work without them.</p>
+<p>Which Seating's own pages do not set cookies. Cloudflare Web Analytics does not use cookies. In the EEA, the UK, and Switzerland, Google Analytics 4 sets analytics cookies only after Accept, and before that only cookieless pings are sent. Elsewhere, analytics is on by default until you decline. When ads are shown, Google and other vendors may set advertising cookies subject to the consent rules above. You can decline analytics, change that choice from Cookie settings, or block cookies in your browser. The guides work without them.</p>
 <h2>Hosting</h2>
 <p>The site is hosted on GitHub Pages, which may log IP addresses for security and operations.</p>
 <h2>Your rights</h2>
@@ -1086,7 +1115,7 @@ def static_pages():
 <h2>Children</h2>
 <p>The site is for a general audience and is not directed to children under 13. We do not knowingly collect personal information from children.</p>
 <h2>Changes</h2>
-<p>We will post any changes here with a new date.</p>''' % (config.VERIFIED_TODAY, config.ADSENSE_PUB),
+<p>We will post any changes here with a new date.</p>''' % config.ADSENSE_PUB,
                mod=config.TODAY, published=config.PUBLISHED)
     legal_wrap("/disclaimer/", "Disclaimer | Which Seating", "Disclaimer",
                "Disclaimer for Which Seating (whichseating.com).",
