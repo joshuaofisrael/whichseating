@@ -36,7 +36,7 @@ With `GA4_ID` still empty, `./deploy.sh --launch` exits 1 and `check.py` reports
 ## What the launch HTML adds
 
 - Cloudflare beacon on every page, including `404.html`.
-- `assets/consent.js` on every page. Consent Mode v2 defaults are denied. `gtag.js` loads only after Accept. Cookie settings in the footer reopens the banner.
+- `gtag.js` in the head of every page (Consent Mode v2, advanced). In the EEA, the UK, and Switzerland, analytics storage defaults to denied until Accept. Elsewhere it defaults to granted. A stored Decline is applied before `gtag('config')`. `assets/consent.js` keeps the banner and Cookie settings link. Ads storage stays denied.
 - Privacy page names Google Analytics 4 and Cloudflare Web Analytics.
 
 ## Preview rebuild

@@ -1,49 +1,21 @@
-/* Google Analytics 4 loader. Consent Mode v2 defaults are denied.
-   gtag.js is requested only after the visitor accepts. */
+/* Cookie banner for Google Analytics 4 (Consent Mode v2, advanced).
+   gtag.js loads from the <head> on every page. This file does not inject it.
+   Accept and Decline store whichseating_ga_consent and update consent.
+   A stored reject is applied in the head, before config. Ads storage stays denied. */
 (function () {
   var KEY = "whichseating_ga_consent";
-  var ID = window.WHICH_GA4_ID || "";
 
   window.dataLayer = window.dataLayer || [];
-  function gtag() { window.dataLayer.push(arguments); }
-  window.gtag = gtag;
-
-  gtag("consent", "default", {
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-    analytics_storage: "denied",
-    functionality_storage: "denied",
-    personalization_storage: "denied",
-    security_storage: "granted",
-    wait_for_update: 500
-  });
-
-  function loadGtag() {
-    if (!ID || window.__whichGaLoaded) return;
-    window.__whichGaLoaded = true;
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ID);
-    document.head.appendChild(s);
-    gtag("js", new Date());
-    gtag("consent", "update", {
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      analytics_storage: "granted"
-    });
-    gtag("config", ID, { anonymize_ip: true });
+  if (typeof window.gtag !== "function") {
+    window.gtag = function () { window.dataLayer.push(arguments); };
   }
 
-  function denyGtag() {
-    if (!window.__whichGaLoaded) return;
-    gtag("consent", "update", {
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      analytics_storage: "denied"
-    });
+  function update(choice) {
+    if (choice === "no") {
+      window.gtag("consent", "update", { analytics_storage: "denied" });
+    } else if (choice === "yes") {
+      window.gtag("consent", "update", { analytics_storage: "granted" });
+    }
   }
 
   function showBanner() {
@@ -52,14 +24,13 @@
     b.id = "cookie-banner";
     b.setAttribute("role", "dialog");
     b.setAttribute("aria-label", "Cookie settings");
-    b.innerHTML = '<p>Google Analytics 4 stays off until you accept. <a href="/privacy/#analytics">Privacy</a></p><p><button type="button" class="btn" data-consent="yes">Accept</button><button type="button" class="btn alt" data-consent="no">Decline</button></p>';
+    b.innerHTML = '<p>Google Analytics loads on every visit. In the EEA, the UK, and Switzerland, analytics cookies are set only after Accept. Elsewhere, analytics is on unless you click Decline. <a href="/privacy/#analytics">Privacy</a></p><p><button type="button" class="btn" data-consent="yes">Accept</button><button type="button" class="btn alt" data-consent="no">Decline</button></p>';
     b.addEventListener("click", function (e) {
       var v = e.target.getAttribute && e.target.getAttribute("data-consent");
-      if (!v) return;
+      if (v !== "yes" && v !== "no") return;
       try { localStorage.setItem(KEY, v); } catch (err) {}
       if (b.parentNode) b.parentNode.removeChild(b);
-      if (v === "yes") loadGtag();
-      else denyGtag();
+      update(v);
     });
     document.body.appendChild(b);
   }
@@ -74,6 +45,5 @@
 
   var choice = null;
   try { choice = localStorage.getItem(KEY); } catch (err) {}
-  if (choice === "yes") loadGtag();
-  else if (choice !== "no") showBanner();
+  if (choice !== "yes" && choice !== "no") showBanner();
 })();

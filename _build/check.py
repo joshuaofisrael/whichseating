@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Site QA. Usage: python3 _build/check.py [--launch]
 
-Preview (default): every page has noindex, no beacon, no GA4 loader.
-Launch: beacon and consent.js on every page, noindex only on 404.html.
-Launch fails if GA4_ID is empty, or if any page lacks the Cloudflare beacon
-or the GA4 loader (assets/consent.js).
+Preview (default): every page has noindex, no beacon, no GA4 tag.
+Launch: beacon, consent.js, and the gtag.js head tag on every page.
+Launch fails if GA4_ID is empty, or if any page lacks the Cloudflare beacon,
+the GA4 head snippet, or assets/consent.js.
 Also checks canonicals, one h1, JSON-LD, legal line, dashes, descriptions,
 titles under 60 characters, root-relative links, sitemap, robots, ads.txt,
 CNAME, IndexNow key, and unsourced section numbers.
@@ -13,6 +13,7 @@ import glob, os, re, sys, json, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config
+import build as sitebuild
 
 # Paths in _build/thin-noindex.txt are intentionally noindex (AdSense low-value-content fix, 20 Nov 2026).
 import os as _os
@@ -77,7 +78,9 @@ for f in files:
         if 'src="/assets/consent.js' not in h: fail("noga4 " + rel)
         if 'id="cookie-settings"' not in h: fail("nocookie " + rel)
         if GA4_ID and GA4_ID not in h: fail("noga4id " + rel)
-        if "googletagmanager.com/gtag/js" in h: fail("ga4-eager " + rel)
+        if GA4_ID:
+            head = h.split("</head>", 1)[0]
+            if sitebuild.ga4_head(GA4_ID) not in head: fail("ga4-head " + rel)
     else:
         if "noindex" not in h: fail("preview-missing-noindex " + rel)
         if "beacon.min.js" in h: fail("preview-beacon " + rel)
@@ -107,6 +110,10 @@ for f in files:
     if rel == "privacy/index.html":
         if "Google Analytics 4" not in h: fail("privacy-ga4")
         if "Cloudflare Web Analytics" not in h: fail("privacy-cf")
+        if "loads on every visit" not in h: fail("privacy-always")
+        if "cookieless pings" not in h: fail("privacy-cookieless")
+        if "loads only after" in h or "is not loaded unless" in h or "tag is not requested" in h or "stays unloaded" in h or "stays off until" in h:
+            fail("privacy-old-gate")
     for img in re.finditer(r"<img\b[^>]*>", h, re.I):
         # Next-read card thumbs are decorative links to our own pages; the
         # article hero still needs the image-policy caption nearby.
@@ -193,10 +200,35 @@ if not os.path.isfile(cj_path):
     fail("consent.js missing")
 else:
     cj = open(cj_path, encoding="utf-8").read()
-    if "https://www.googletagmanager.com/gtag/js?id=" not in cj: fail("consent-missing-gtag")
-    if "WHICH_GA4_ID" not in cj: fail("consent-id")
-    for signal in ("ad_storage", "ad_user_data", "ad_personalization", "analytics_storage"):
-        if signal not in cj: fail("consent-v2 " + signal)
-    if 'analytics_storage: "denied"' not in cj: fail("consent-default")
+    if "googletagmanager.com" in cj: fail("consent-injects-gtag")
+    if "createElement(\"script\")" in cj or "createElement('script')" in cj: fail("consent-injects-script")
+    if "ga-disable" in cj: fail("consent-ga-disable")
+    if "text/plain" in cj: fail("consent-text-plain")
+    if "whichseating_ga_consent" not in cj: fail("consent-key")
+    if 'analytics_storage: "denied"' not in cj: fail("consent-update-denied")
+    if 'analytics_storage: "granted"' not in cj: fail("consent-update-granted")
+    if 'data-consent="yes"' not in cj or 'data-consent="no"' not in cj: fail("consent-buttons")
+    if ">Accept</button>" not in cj or ">Decline</button>" not in cj: fail("consent-labels")
+    if "ad_storage" in cj or "ad_user_data" in cj or "ad_personalization" in cj:
+        fail("consent-ads-must-stay-on-the-default")
+if GA4_ID:
+    sample = sitebuild.ga4_head(GA4_ID)
+    i_region = sample.find("analytics_storage:'denied',region:[")
+    i_grant = sample.find("analytics_storage:'granted'")
+    i_reject = sample.find("if(c==='no'){gtag('consent','update',{analytics_storage:'denied'})")
+    i_accept = sample.find("else if(c==='yes'){gtag('consent','update',{analytics_storage:'granted'})")
+    i_config = sample.find("gtag('config','%s')" % GA4_ID)
+    i_src = sample.find("https://www.googletagmanager.com/gtag/js?id=" + GA4_ID)
+    if not (0 <= i_region < i_grant < i_reject < i_accept < i_config < i_src):
+        fail("ga4-snippet-order")
+    region_blob = sample[i_region:i_grant]
+    for code in sitebuild.GA4_CONSENT_REGION:
+        if "'" + code + "'" not in region_blob: fail("ga4-region-missing " + code)
+    if len(sitebuild.GA4_CONSENT_REGION) != len(set(sitebuild.GA4_CONSENT_REGION)):
+        fail("ga4-region-dup")
+    if len(sitebuild.GA4_CONSENT_REGION) != 32:
+        fail("ga4-region-count %d" % len(sitebuild.GA4_CONSENT_REGION))
+    for signal in ("ad_storage:'denied'", "ad_user_data:'denied'", "ad_personalization:'denied'", "wait_for_update:500"):
+        if signal not in sample: fail("ga4-snippet " + signal)
 print("files", len(files), "venues", len(venue_hrefs), "launch" if LAUNCH else "noindex", "issues", bad)
 sys.exit(1 if bad else 0)

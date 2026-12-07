@@ -22,7 +22,7 @@ Launch, after whichseating.com resolves. Exact commands are in `LAUNCH-NOTES.md`
 ./indexnow.sh
 ```
 
-`INDEXABLE` in `_build/config.py` stays false in git. `--launch` overrides it for one run and adds the Cloudflare beacon plus the GA4 consent loader. Paths stay root-relative in both modes. Canonicals, the sitemap, robots, and llms.txt always use `https://whichseating.com/`. `datePublished` is `2026-11-16` and is not the build clock. The launch check fails while `GA4_ID` is empty.
+`INDEXABLE` in `_build/config.py` stays false in git. `--launch` overrides it for one run and adds the Cloudflare beacon plus the GA4 tag in the head (Consent Mode v2). Paths stay root-relative in both modes. Canonicals, the sitemap, robots, and llms.txt always use `https://whichseating.com/`. `datePublished` is `2026-11-16` and is not the build clock. The launch check fails while `GA4_ID` is empty.
 
 ## What v1 contains
 
