@@ -1,0 +1,17 @@
+.shade-tool{margin:1rem 0 1.3rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.shade-tool label{font-weight:750;display:block;margin:.55rem 0 .2rem}
+.shade-tool select{font:inherit;padding:.5rem;border:2px solid #6d6456;border-radius:8px;background:#fff;min-width:min(100%,280px);max-width:100%}
+.shade-tool .picker{margin:.4rem 0 .2rem}
+.shade-tool input[type=time],.shade-tool input[type=date]{font:inherit;padding:.5rem;border:2px solid #6d6456;border-radius:8px;background:#fff;min-width:min(100%,180px)}
+.shade-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin:.7rem 0 .2rem}
+.shade-card{margin:1rem 0;background:var(--card);border:2px solid var(--field);border-radius:10px;padding:1rem 1.05rem}
+.shade-card h2{margin-top:0}
+.shade-meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .7rem}
+.shade-list{margin:.3rem 0 .8rem;padding-left:1.15rem}
+.shade-list li{margin:.28rem 0}
+.shade-status{font-size:.92rem;color:var(--muted);min-height:1.3rem}
+.shade-fallback section{margin:1.1rem 0;padding-top:.2rem}
+@media print{
+  header.site,footer.site,.shade-tool,.crumbs,.faq,.sources,.hubline,.next-reads,.compare,#cookie-banner,.skip{display:none!important}
+  .shade-card{border:1px solid #16382c;break-inside:avoid}
+}
