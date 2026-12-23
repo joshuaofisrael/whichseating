@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Seats Are Shaded at 3 Ballparks</title><meta name="description" content="Pick Great American Ball Park, Petco Park, or Truist Park and a start time to see documented shaded seats, with sources and caveats."><link rel="canonical" href="https://whichseating.com/tools/shaded-seats/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- robots: indexable (INDEXABLE or --launch) -->
+
+<meta property="og:type" content="article"><meta property="og:site_name" content="Which Seating"><meta property="og:title" content="Which Seats Are Shaded at 3 Ballparks"><meta property="og:description" content="Pick Great American Ball Park, Petco Park, or Truist Park and a start time to see documented shaded seats, with sources and caveats."><meta property="og:url" content="https://whichseating.com/tools/shaded-seats/"><meta property="og:image" content="https://whichseating.com/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=3"><link rel="stylesheet" href="/assets/shaded-seats.css?v=1"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://whichseating.com/"}, {"@type": "ListItem", "position": 2, "name": "Shaded seats", "item": "https://whichseating.com/tools/shaded-seats/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Which seats are shaded?", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "Which Seating", "url": "https://whichseating.com/"}, "publisher": {"@type": "Organization", "name": "Which Seating", "url": "https://whichseating.com/", "logo": {"@type": "ImageObject", "url": "https://whichseating.com/logo.png"}}, "image": "https://whichseating.com/og.png", "mainEntityOfPage": "https://whichseating.com/tools/shaded-seats/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which seats are shaded at Great American Ball Park?", "acceptedAnswer": {"@type": "Answer", "text": "The Reds Humana Shade Seats page names sections 127 to 136, rows HH and higher, on the right-field side, including ADA seating in that band. That page does not split the seats by start time."}}, {"@type": "Question", "name": "Which seats are shaded at Petco Park?", "acceptedAnswer": {"@type": "Answer", "text": "The Padres Ballpark Shade Map marks the Lexus Home Plate Club as full shade, and it marks the back of several Field Level and Toyota Terrace sections as full shade. The map says sun and shade vary by month and time of day, and it does not print row numbers."}}, {"@type": "Question", "name": "Which seats are shaded at Truist Park?", "acceptedAnswer": {"@type": "Answer", "text": "The Braves pages checked on 23 Dec 2026 do not publish a section-and-row shade chart. A 2016 MLB.com report said an awning would shade 60 percent of the seats. Sections 242 and 243 are sold as the Lexus Level Sun Deck."}}, {"@type": "Question", "name": "Does the start time change the listed seats?", "acceptedAnswer": {"@type": "Answer", "text": "The finder records the start time on the share card. None of the three clubs published a separate shade chart for each first-pitch time in the sources used here, so the documented notes stay the same and the caveat is printed with them."}}]}</script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#16382c"/><rect x="8" y="42" width="48" height="8" rx="2" fill="#e4a04a"/><rect x="12" y="16" width="10" height="18" rx="2" fill="#f6f3ec"/><rect x="27" y="16" width="10" height="18" rx="2" fill="#f6f3ec"/><rect x="42" y="16" width="10" height="18" rx="2" fill="#f6f3ec"/></svg><span>Which Seating</span></a><nav class="main" aria-label="Main"><a href="/">Home</a><a href="/venues/">Venues</a><a href="/leagues/">Leagues</a><a href="/states/">States</a><a href="/guides/how-to-choose-a-seat/">How to choose</a></nav></div></header>
+<main id="main" class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Shaded seats</li></ol></nav><article class="prose wide"><h1>Which seats are shaded?</h1>
+<p class="byline">By Which Seating. Last verified 23 Dec 2026.</p>
+<p class="answer">Pick Great American Ball Park, Petco Park, or Truist Park and a game start time. The card lists only shaded sections or rows that a club page or a cited report actually names. If a park has no such list, the card says so.</p>
+<p>The <a href="/guides/shade-and-sun/">shade and sun</a> guide still starts with roof class. This finder is the next step for three open-air parks that already have pages on this site. It is not a sun-path model, and it does not guess a shady side from the way home plate faces.</p>
+<form id="shade-form" class="shade-tool" action="/tools/shaded-seats/" method="get">
+<label for="shade-park">Ballpark</label>
+<select id="shade-park" name="park" required>
+<option value="">Choose a ballpark</option>
+<option value="great-american-ball-park">Great American Ball Park (Cincinnati)</option>
+<option value="petco-park">Petco Park (San Diego)</option>
+<option value="truist-park">Truist Park (Atlanta)</option>
+</select>
+<label for="shade-start">Game start time</label>
+<input id="shade-start" name="start" type="time" required>
+<label for="shade-date">Game date (optional)</label>
+<input id="shade-date" name="date" type="date">
+<div class="shade-actions"><button class="btn" type="submit">Show documented shade</button></div>
+<p id="shade-status" class="shade-status" role="status">Pick a ballpark and a start time. The result is a shareable game-day card.</p>
+</form>
+<section id="shade-card" class="shade-card" hidden aria-live="polite"></section>
+<noscript>
+<div class="shade-fallback">
+<p>JavaScript is off, so the three documented lists are printed below. Add a start time on the share link if you want a card for one game: <code>/tools/shaded-seats/?park=petco-park&amp;start=13:10</code>.</p>
+<section>
+<h2>Great American Ball Park</h2>
+<p>The Reds <a href="https://www.mlb.com/reds/tickets/specials/humana-shade-seats" rel="nofollow noopener" target="_blank">Humana Shade Seats</a> page names sections 127 to 136, rows HH and higher, including ADA seating. Seat guide: <a href="/venues/great-american-ball-park/">Great American Ball Park</a>.</p>
+</section>
+<section>
+<h2>Petco Park</h2>
+<p>The Padres <a href="https://img.mlbstatic.com/mlb-images/image/upload/mlb/oxkw59qsks9fkrwud7b9.pdf" rel="nofollow noopener" target="_blank">Ballpark Shade Map</a> is a general guideline. Full-shade marks include the Lexus Home Plate Club and the back of several Field Level and Toyota Terrace sections. Seat guide: <a href="/venues/petco-park/">Petco Park</a>.</p>
+</section>
+<section>
+<h2>Truist Park</h2>
+<p>No Braves page checked on 23 Dec 2026 names shaded sections or rows. Sections 242 and 243 are the Lexus Level Sun Deck. Seat guide: <a href="/venues/truist-park/">Truist Park</a>.</p>
+</section>
+</div>
+</noscript>
+<h2>How this finder stays inside the sources</h2>
+<p>A section number appears only when a source prints it. A row letter appears only when a source prints it. Petco Park is the one park here with an official shade map, and that map colors bands inside a section without naming the rows. Great American Ball Park has one named shade product. Truist Park has a canopy claim from 2016 and a named sun deck, and no current section chart.</p>
+<p>Third-party shade models were not used. A covered club, a named deck, or a roof class on the stadium list is not treated as a shade map by itself. Confirm the current chart and the ticket before you buy. Layouts change.</p>
+<aside class="compare" aria-label="Open the seat guides"><h2>Open the seat guides</h2><p>Each park still has its own seating page. Use those pages for capacity, roof, and how to read the chart.</p><ul><li><a href="/venues/great-american-ball-park/">Great American Ball Park</a></li><li><a href="/venues/petco-park/">Petco Park</a></li><li><a href="/venues/truist-park/">Truist Park</a></li><li><a href="/guides/shade-and-sun/">Shade and sun</a></li><li><a href="/guides/how-to-choose-a-seat/">How to choose a seat</a></li></ul></aside>
+<aside class="next-reads" aria-label="Keep reading"><h2>Keep reading</h2><ul class="next-reads-list"><li><a href="/guides/shade-and-sun/"><img src="/assets/images/empty-stadium-dusk.png" width="320" height="180" loading="lazy" alt=""><span class="nr-text"><strong>Shade and sun</strong><span class="nr-blurb">Roof class first. Fenway still has a roof over one grandstand band.</span></span></a></li><li><a href="/venues/great-american-ball-park/"><img src="/assets/images/empty-stadium-dusk.png" width="320" height="180" loading="lazy" alt=""><span class="nr-text"><strong>Great American Ball Park</strong><span class="nr-blurb">Cincinnati seat guide, with the Reds pages in the sources.</span></span></a></li><li><a href="/venues/petco-park/"><img src="/assets/images/empty-stadium-dusk.png" width="320" height="180" loading="lazy" alt=""><span class="nr-text"><strong>Petco Park</strong><span class="nr-blurb">San Diego seat guide. The Padres publish a shade map.</span></span></a></li><li><a href="/venues/truist-park/"><img src="/assets/images/empty-stadium-dusk.png" width="320" height="180" loading="lazy" alt=""><span class="nr-text"><strong>Truist Park</strong><span class="nr-blurb">Atlanta seat guide. No current section shade chart was found.</span></span></a></li></ul><p class="note"><a href="/image-policy/">Source</a></p></aside>
+<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2>
+<details><summary>Which seats are shaded at Great American Ball Park?</summary><p>The Reds Humana Shade Seats page names sections 127 to 136, rows HH and higher, on the right-field side, including ADA seating in that band. That page does not split the seats by start time.</p></details>
+<details><summary>Which seats are shaded at Petco Park?</summary><p>The Padres Ballpark Shade Map marks the Lexus Home Plate Club as full shade, and it marks the back of several Field Level and Toyota Terrace sections as full shade. The map says sun and shade vary by month and time of day, and it does not print row numbers.</p></details>
+<details><summary>Which seats are shaded at Truist Park?</summary><p>The Braves pages checked on 23 Dec 2026 do not publish a section-and-row shade chart. A 2016 MLB.com report said an awning would shade 60 percent of the seats. Sections 242 and 243 are sold as the Lexus Level Sun Deck.</p></details>
+<details><summary>Does the start time change the listed seats?</summary><p>The finder records the start time on the share card. None of the three clubs published a separate shade chart for each first-pitch time in the sources used here, so the documented notes stay the same and the caveat is printed with them.</p></details>
+</section>
+<section class="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul>
+<li><a href="https://www.mlb.com/reds/tickets/specials/humana-shade-seats" rel="nofollow noopener" target="_blank">Humana Shade Seats</a> (Cincinnati Reds)</li>
+<li><a href="https://www.mlb.com/news/featured/great-american-ball-park-guide-capacity-seating-chart-parking-and-more" rel="nofollow noopener" target="_blank">Great American Ball Park guide</a> (MLB.com, 12 March 2026)</li>
+<li><a href="https://img.mlbstatic.com/mlb-images/image/upload/mlb/oxkw59qsks9fkrwud7b9.pdf" rel="nofollow noopener" target="_blank">Petco Park Ballpark Shade Map</a> (San Diego Padres)</li>
+<li><a href="https://www.mlb.com/padres/ballpark/information/guide" rel="nofollow noopener" target="_blank">Petco Park A-Z guide</a> (San Diego Padres)</li>
+<li><a href="https://www.mlb.com/padres/ballpark/accessibility-guide" rel="nofollow noopener" target="_blank">Petco Park accessibility guide</a> (San Diego Padres)</li>
+<li><a href="https://www.mlb.com/padres/tickets/premium/agave-club" rel="nofollow noopener" target="_blank">Cutwater Agave Club</a> (San Diego Padres)</li>
+<li><a href="https://www.mlb.com/news/braves-reveal-features-of-suntrust-park-c176418140" rel="nofollow noopener" target="_blank">SunTrust Park features</a> (MLB.com, 5 May 2016)</li>
+<li><a href="https://www.mlb.com/braves/tickets/season-tickets/sun-deck" rel="nofollow noopener" target="_blank">Lexus Level Sun Deck</a> (Atlanta Braves)</li>
+<li><a href="https://www.mlb.com/braves/tickets/hospitality/rooftop-patios" rel="nofollow noopener" target="_blank">Rooftop Patios</a> (Atlanta Braves)</li>
+<li><a href="https://www.mlb.com/braves/ballpark/information/guide" rel="nofollow noopener" target="_blank">Truist Park A-Z guide</a> (Atlanta Braves)</li>
+</ul><p class="note">Retrieved 23 Dec 2026. Which Seating is not affiliated with any team, league, or venue. See <a href="/methodology/">how we build these pages</a> and our <a href="/editorial-policy/">editorial policy</a>.</p></section>
+<p class="hubline">Guides hub: <a href="/guides/how-to-choose-a-seat/">How to choose a seat</a> · <a href="/guides/shade-and-sun/">Shade and sun</a> · <a href="/venues/">Venues</a></p>
+</article><!-- ad-slot: below-content (reserved; no ad code) --></main>
+<footer class="site"><div class="wrap"><p class="fbrand"><strong>Which Seating</strong> tells you which seats to pick at major US stadiums and arenas, and which to skip. Facts come from public lists and official pages. Section numbers are printed only when a source prints them. Layouts change, so check the venue's current chart before you buy.</p>
+<p class="flinks"><a href="/about/">About</a> | <a href="/methodology/">Sources and methods</a> | <a href="/editorial-policy/">Editorial policy</a> | <a href="/image-policy/">Image policy</a> | <a href="/terms/">Terms of use</a> | <a href="/privacy/">Privacy</a> | <a href="/disclaimer/">Disclaimer</a> | <a href="/ad-disclosure/">Advertising disclosure</a> | <a href="/copyright/">Copyright and DMCA</a> | <a href="/contact/">Contact</a> | <a href="/privacy/#analytics" id="cookie-settings">Cookie settings</a></p>
+</div></footer>
+<script src="/assets/site.js?v=1" defer></script><script src="/assets/shaded-seats.js?v=1" defer></script><script>window.WHICH_GA4_ID="G-NLDQ2E1E8V";</script><script src="/assets/consent.js?v=1" defer></script><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eac63f2b5dbc4539a2d95249baab6472"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
