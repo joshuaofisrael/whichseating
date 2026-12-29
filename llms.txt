@@ -11,10 +11,21 @@ Independent. Not affiliated with any team, league, or venue.
 - [Sections to skip](https://whichseating.com/guides/sections-to-skip/)
 - [How to spot an obstructed view seat](https://whichseating.com/guides/obstructed-view-seats/)
 - [Accessible seating](https://whichseating.com/guides/accessible-seating/)
+- [Lambeau Field accessible seating](https://whichseating.com/guides/lambeau-field-accessible-seating/)
+- [Arrowhead Stadium accessible seating](https://whichseating.com/guides/arrowhead-stadium-accessible-seating/)
+- [AT&T Stadium accessible seating](https://whichseating.com/guides/att-stadium-accessible-seating/)
+- [SoFi Stadium accessible seating](https://whichseating.com/guides/sofi-stadium-accessible-seating/)
+- [Ball Arena accessible seating](https://whichseating.com/guides/ball-arena-accessible-seating/)
+- [Mercedes-Benz Stadium accessible seating](https://whichseating.com/guides/mercedes-benz-stadium-accessible-seating/)
 - [What club seats include](https://whichseating.com/guides/club-seats/)
-- [Arena concerts: floor or bowl](https://whichseating.com/guides/arena-concert-seating/)
 - [Which NFL stadiums have a roof](https://whichseating.com/guides/nfl-stadiums-with-a-roof/)
 - [Which MLB ballparks have a retractable roof](https://whichseating.com/guides/mlb-ballparks-with-a-retractable-roof/)
+- [NBA lower level and club seats](https://whichseating.com/guides/nba-lower-level-and-club-seats/)
+- [Rain delays and covered seats](https://whichseating.com/guides/rain-delay-and-covered-seats/)
+- [NFL clear bag policy](https://whichseating.com/guides/nfl-clear-bag-policy/)
+- [MLB bag policy by ballpark](https://whichseating.com/guides/mlb-ballpark-bag-policy/)
+- [NHL arena bag policy, 5 arenas](https://whichseating.com/guides/nhl-arena-bag-policy/)
+- [Where to sit at an NHL game](https://whichseating.com/guides/nhl-arena-seats/)
 - [Sources and methods](https://whichseating.com/methodology/)
 - [Editorial policy](https://whichseating.com/editorial-policy/)
 
@@ -22,7 +33,7 @@ Independent. Not affiliated with any team, league, or venue.
 - [AT&T Stadium](https://whichseating.com/venues/at-and-t-stadium/) (Dallas Cowboys): Listed capacity 80,000
 - [Acrisure Stadium](https://whichseating.com/venues/acrisure-stadium/) (Pittsburgh Steelers): Listed capacity 68,984
 - [Allegiant Stadium](https://whichseating.com/venues/allegiant-stadium/) (Las Vegas Raiders): Listed capacity 66,000
-- [Amerant Bank Arena](https://whichseating.com/venues/amerant-bank-arena/) (Florida Panthers): Hockey capacity 19,250
+- [Amerant Bank Arena](https://whichseating.com/venues/amerant-bank-arena/) (Florida Panthers, formerly FLA Live Arena): Plaza 100s, Upper 300s; 19,250 hockey, 20,000 concerts
 - [American Airlines Center](https://whichseating.com/venues/american-airlines-center/) (Dallas Mavericks and Dallas Stars): Basketball capacity 19,200; Hockey capacity 18,532
 - [American Family Field](https://whichseating.com/venues/american-family-field/) (Milwaukee Brewers): Listed capacity 41,900
 - [Angel Stadium](https://whichseating.com/venues/angel-stadium/) (Los Angeles Angels): Listed capacity 45,517
@@ -50,7 +61,7 @@ Independent. Not affiliated with any team, league, or venue.
 - [Dodger Stadium](https://whichseating.com/venues/dodger-stadium/) (Los Angeles Dodgers): Listed capacity 56,000
 - [Empower Field at Mile High](https://whichseating.com/venues/empower-field-at-mile-high/) (Denver Broncos): Listed capacity 76,125
 - [Enterprise Center](https://whichseating.com/venues/enterprise-center/) (St. Louis Blues): Hockey capacity 18,096
-- [EverBank Stadium](https://whichseating.com/venues/everbank-stadium/) (Jacksonville Jaguars): Listed capacity 69,132
+- [EverBank Stadium](https://whichseating.com/venues/everbank-stadium/) (Jacksonville Jaguars): Listed capacity 69,132; 2026 season capacity 42,507 with the 400 Level closed
 - [FedExForum](https://whichseating.com/venues/fedexforum/) (Memphis Grizzlies): Basketball capacity 17,794
 - [Fenway Park](https://whichseating.com/venues/fenway-park/) (Boston Red Sox): Listed capacity 37,755
 - [Fiserv Forum](https://whichseating.com/venues/fiserv-forum/) (Milwaukee Bucks): Basketball capacity 17,341
@@ -137,3 +148,7 @@ Independent. Not affiliated with any team, league, or venue.
 - [Wrigley Field](https://whichseating.com/venues/wrigley-field/) (Chicago Cubs): Listed capacity 41,649
 - [Xfinity Mobile Arena](https://whichseating.com/venues/xfinity-mobile-arena/) (Philadelphia 76ers and Philadelphia Flyers): Basketball capacity 20,007; Hockey capacity 19,538
 - [Yankee Stadium](https://whichseating.com/venues/yankee-stadium/) (New York Yankees): Listed capacity 46,537
+- [Arena concerts: floor or the bowl (MSG, Crypto.com Arena, T-Mobile Arena)](https://whichseating.com/guides/arena-concert-seating/)
+- [Which way the field runs and why it matters for sun](https://whichseating.com/guides/which-way-the-field-runs-and-sun/)
+- [Student sections and visiting fans at college football stadiums](https://whichseating.com/guides/student-sections-and-visiting-fans/)
+- [Closed upper decks and tarps](https://whichseating.com/guides/closed-upper-decks-and-tarps/)
