@@ -1,0 +1,1214 @@
+[
+  {
+    "name": "Ambassador Theatre",
+    "slug": "ambassador-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1921",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "219 West 49th Street (between Broadway and 8th Avenue)",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,114"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "573"
+      },
+      {
+        "label": "Front Mezzanine",
+        "value": "264"
+      },
+      {
+        "label": "Rear Mezzanine",
+        "value": "250"
+      },
+      {
+        "label": "Boxes",
+        "value": "8"
+      },
+      {
+        "label": "Standing",
+        "value": "19"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "41"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "7"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "11"
+      }
+    ],
+    "access_info": "Theatre is not completely wheelchair accessible. There are two small steps into theatre from the main entrance from the sidewalk. The side entrance has no steps from the sidewalk, please alert Box Office upon arrival. Please be advised that where there are steps either into or within the theatre, we are unable to provide assistance",
+    "orchestra_location": "Seating is accessible to all parts of the Orchestra without steps. Wheelchair seating is located in the Orchestra only",
+    "mezzanine_location": "Mezzanine(second level): 2 flights of stairs up 38 steps. Please note, once on the Mezzanine level there are approximately 2 steps per row. Entrance to Front Mezzanine is behind row E. Entrance to Rear Mezzanine is in front of row A",
+    "balcony_location": "",
+    "elevators": "",
+    "restroom": "There is a wheelchair accessible restroom",
+    "wheelchair_locations": "J30 | L24 -28; K29 | K23 - 27; L30 | L24 - 28; M23 | M17 - 21; N101 | N102 - 104; O16 | O14, N16 - 18; O22 | O20, N20 - 22",
+    "aisle_transfer_locations": "G28 | G26; H29 | H27; M101 | M102; M114 | M113; N23 | N21; N26 | N24",
+    "architecture": "The plot of land for the Ambassador required that the auditorium be placed diagonally on its relatively small lot. This resulted in a lack of stage-wing space, and a uniquely shaped hexagonal auditorium. The exterior of the building is simple, with little ornamentation other than some brick patterning. The interiors, designed by architect Herbert Krapp, employ more elaborate Adam-style plasterwork",
+    "official_url": "https://www.shubert.nyc/theatres/ambassador/",
+    "official_title": "Ambassador Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 1114,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Ethel Barrymore Theatre",
+    "slug": "ethel-barrymore-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1928",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "243 West 47th Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,058"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "582"
+      },
+      {
+        "label": "Front Mezzanine",
+        "value": "196"
+      },
+      {
+        "label": "Rear Mezzanine",
+        "value": "256"
+      },
+      {
+        "label": "Boxes",
+        "value": "24"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "33"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "5"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "11"
+      }
+    ],
+    "access_info": "Theatre is wheelchair accessible",
+    "orchestra_location": "Seating is accessible to all parts of the Orchestra without steps. Wheelchair seating is located in the Orchestra only",
+    "mezzanine_location": "Mezzanine (second level): 3 flights of stairs up 30 steps. Please note, once on the Mezzanine level there are approximately 2 steps per row. Entrance to Mezzanine is behind row E of the Front Mezzanine",
+    "balcony_location": "",
+    "elevators": "None available",
+    "restroom": "There is 1 (unisex) wheelchair accessible restroom located on the main floor with no steps. Non-accessible restrooms are located down 2 flights of steps (20 steps.) Water Fountain",
+    "wheelchair_locations": "L20 | K20 - 24; L18 | L12 - 14 | L19 | L13 - 17; N19 | N13 -17; N20 | N14 - 18",
+    "aisle_transfer_locations": "A114 | A113; E101 | E102; E114 | E113; N101 | N102; N1 | N3",
+    "architecture": "The Barrymore is the last theatre Lee and J.J. Shubert built. Designed by Herbert Krapp, its exterior was modeled on the design of public baths in Rome, with a two-story terra-cotta grillwork screen. The interior decor combines Elizabethan, Mediterranean, and Adamsesque styles. The most elaborate interior element is the boxes, which feature a sunburst pattern over a columned portico.",
+    "official_url": "https://www.shubert.nyc/theatres/barrymore/",
+    "official_title": "Ethel Barrymore Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 1058,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Belasco Theatre",
+    "slug": "belasco-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1907",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "111 West 44th Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,059"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "527"
+      },
+      {
+        "label": "Mezzanine",
+        "value": "283"
+      },
+      {
+        "label": "Balcony",
+        "value": "200"
+      },
+      {
+        "label": "Boxes",
+        "value": "24"
+      },
+      {
+        "label": "Standing",
+        "value": "25"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "24"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "8"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "12"
+      }
+    ],
+    "access_info": "",
+    "orchestra_location": "",
+    "mezzanine_location": "Mezzanine (second level) The Mezzanine is up 1 flights of stairs. The entrance to the Mezzanine is behind row H. There are approximately 2 steps between each row with a handrail on each step. There are 4 transfer locations: G1, G27, G101, G113 Balcony (third level) The Balcony is up 1 flights of stairs from the Mezzanine. The entrance to the Balcony is behind row F. There are approximately 2 steps between each row with a handrail on each step",
+    "balcony_location": "",
+    "elevators": "",
+    "restroom": "",
+    "wheelchair_locations": "",
+    "aisle_transfer_locations": "",
+    "architecture": "Belasco conceived the auditorium of the Belasco Theatre as a living room. He was a proponent of the \"Little Theater\" movement, which held that the dramatic experience depended partly on the proximity of the audience to the actors, and the shallow depth of the Belasco auditorium accomplishes just that. George Keister was commissioned to design the theatre, with Everett Shinn producing murals (18 of",
+    "official_url": "https://www.shubert.nyc/theatres/belasco/",
+    "official_title": "Belasco Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 1059,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Bernard B. Jacobs Theatre",
+    "slug": "bernard-b-jacobs-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1927",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "242 West 45th Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,092"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "636"
+      },
+      {
+        "label": "Front Mezzanine",
+        "value": "168"
+      },
+      {
+        "label": "Rear Mezzanine",
+        "value": "252"
+      },
+      {
+        "label": "Boxes",
+        "value": "16"
+      },
+      {
+        "label": "Standing",
+        "value": "20"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "30"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "7"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "12"
+      }
+    ],
+    "access_info": "Theatre is not completely wheelchair accessible",
+    "orchestra_location": "Orchestra Location: Seating is accessible to all parts of the Orchestra without steps. There are no steps to the designated wheelchair seating location",
+    "mezzanine_location": "Mezzanine Location: Located on the Second Level, up 3 short flights of stairs (29 steps). Once on the Mezzanine Level there are approximately 2 steps up/down per row",
+    "balcony_location": "",
+    "elevators": "None Available",
+    "restroom": "Wheelchair accessible (unisex) restroom located on the Orchesta level. Water Fountain",
+    "wheelchair_locations": "R102 | R101, P101-102; R113 | R114, P114-115; P3 | P1, O1-3; P7 | P9-13; I21 | I115-19; J24 | J18-22; R24 | R18-22",
+    "aisle_transfer_locations": "K1 | K3; N1 | N3; N2 | N4",
+    "architecture": "Herbert J. Krapp designed the Jacobs and the other theatres in this complex under the unifying theme of \"modern Spanish style.\" The theatre's interior features a groin-vaulted ceiling supported on either side by archways decorated with two murals entitled \"Lovers of Spain,\" by Willy Pogany.",
+    "official_url": "https://www.shubert.nyc/theatres/bernard-b-jacobs/",
+    "official_title": "Bernard B. Jacobs Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 1092,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Booth Theatre",
+    "slug": "booth-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1913",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "222 West 45 Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "800"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "514"
+      },
+      {
+        "label": "Mezzanine",
+        "value": "252"
+      },
+      {
+        "label": "Boxes",
+        "value": "12"
+      },
+      {
+        "label": "Standing",
+        "value": "22"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "30"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "6"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "8"
+      }
+    ],
+    "access_info": "Theatre is not completely wheelchair accessible",
+    "orchestra_location": "Seating is accessible to all parts of the Orchestra without steps. Wheelchair seating is located in the Orchestra only",
+    "mezzanine_location": "Mezzanine (second level): 2 flights of stairs (up 31 steps). Please note, once on the Mezzanine Level there are approximately 2 steps up/down per row. Entrance to Mezzanine is behind Row H",
+    "balcony_location": "",
+    "elevators": "None Available",
+    "restroom": "Wheelchair accessible restroom available. Water Fountain",
+    "wheelchair_locations": "P101 | 102, O101 -102; P105 | P104, O105 - 106; P107 | P108, O108 - 109; P120 | P119, O119 - 120; P110 | P109, O112 -113; P112 P113, O115 - 116",
+    "aisle_transfer_locations": "L101 | L102; L120 | L119",
+    "architecture": "The Booth was designed by Henry Herts to be one of a pair of playhouses: the Booth and the Shubert Theatres abut each other along Shubert Alley in one seamless unit. Styled with \"restrained classicism,\" the Booth is the smaller, less extravagant of the two houses. The sgraffito that adorns the exterior of both theaters is the last known surviving example in New York of this once popular decorating",
+    "official_url": "https://www.shubert.nyc/theatres/booth/",
+    "official_title": "Booth Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 800,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Broadhurst Theatre",
+    "slug": "broadhurst-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1917",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "235 West 44th Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,218"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "733"
+      },
+      {
+        "label": "Mezzanine",
+        "value": "429"
+      },
+      {
+        "label": "Boxes",
+        "value": "24"
+      },
+      {
+        "label": "Standing",
+        "value": "32"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "30"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "6"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "13"
+      }
+    ],
+    "access_info": "Theatre is not completely wheelchair accessible. There are no steps into the theatre from the sidewalk. Please be advised that where there are steps either into or within the theatre, we are unable to provide assistance",
+    "orchestra_location": "Orchestra Location: Seating is accessible to all parts of the Orchestra without steps. There are no steps to the designated wheelchair seating location",
+    "mezzanine_location": "Mezzanine Location: Located on the Second Level, up 1 flight of steps. Please Note: On the Mezzanine Level, there are approximately 2 steps down per row. Entrance to the Mezzanine is behind row L",
+    "balcony_location": "",
+    "elevators": "None Available",
+    "restroom": "Wheelchair accessible (unisex) restroom is located on the main level. Water Fountain",
+    "wheelchair_locations": "J24 | J18 - 20; K23 | J17 - 21; O26 | O24, P24 - 26; Q102 | Q103 - 105; Q112 | Q109 - 111; Q113 | P112 -113",
+    "aisle_transfer_locations": "J114 | J113; R1 | R3; R2 | R4",
+    "architecture": "Mirror images of each other, the Broadhurst and the neighboring Plymouth Theatre, which opened within two weeks of each other, were the brainchild of architect Herbert J. Krapp, and were his first independent commissions. While the two playhouses are nearly identical on the outside, the Broadhurst's interior employs Doric columns, and Greek-style cornices and friezes. Its spare exterior is decorat",
+    "official_url": "https://www.shubert.nyc/theatres/broadhurst/",
+    "official_title": "Broadhurst Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 1218,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Broadway Theatre",
+    "slug": "broadway-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1924",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "1681 Broadway",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,763"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "909"
+      },
+      {
+        "label": "Front Mezzanine",
+        "value": "250"
+      },
+      {
+        "label": "Rear Mezzanine",
+        "value": "584"
+      },
+      {
+        "label": "Boxes",
+        "value": "20"
+      }
+    ],
+    "included": [
+      {
+        "label": "Wheelchair",
+        "value": "7"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "18"
+      }
+    ],
+    "access_info": "Theatre is not completely wheelchair accessible",
+    "orchestra_location": "Seating is accessible to all parts of the Orchestra without steps. Wheelchair seating is located in the Orchestra only",
+    "mezzanine_location": "Mezzanine (second level): 2 flights of stairs (up 31 steps) 11 steps/landing/9 steps/landing with restrooms/3 steps/landing/8 steps. Please note, once on the Mezzanine level there are approx 2 steps up/down per row. Entrance to Mezz. is behind Front Mezzanine row F and in front row A of rear mezzanine",
+    "balcony_location": "",
+    "elevators": "None Available",
+    "restroom": "Wheelchair accessible (unisex) restroom is located on lobby level. Water Fountain",
+    "wheelchair_locations": "F18 | F12 - 16; Q27 | Q21 - 25; Q28 | Q22 - 26; Q101 | Q102 - 104; S113 | S110 - 112; S27 | S21 - 25; S28 | S22 - 26",
+    "aisle_transfer_locations": "I24 | I22; J23 | J21; J24 | J22; L27 | L25; L28 | L26; P114 | P113; P28 | P26",
+    "architecture": "B. S. Moss commissioned architect Eugene DeRosa to design the Colony as part of his chain of movie theatres, many of which also housed vaudeville. The large size of the theatre (1,765 seats) made it ideal for musical comedies, and its large stage, originally built to accommodate an orchestra to accompany silent films, proved large enough for aircraft. The original fa\u00e7ade (like the interior) was bu",
+    "official_url": "https://www.shubert.nyc/theatres/broadway/",
+    "official_title": "Broadway Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 1763,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Gerald Schoenfeld Theatre",
+    "slug": "gerald-schoenfeld-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1917",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "236 West 45th Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,084"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "653"
+      },
+      {
+        "label": "Mezzanine",
+        "value": "392"
+      },
+      {
+        "label": "Boxes",
+        "value": "24"
+      },
+      {
+        "label": "Standing",
+        "value": "15"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "36"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "7"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "11"
+      }
+    ],
+    "access_info": "Theatre is not completely wheelchair accessible. There are no steps into the theatre from the sidewalk. Please be advised that where there are steps either into or within the theatre, we are unable to provide assistance",
+    "orchestra_location": "Orchestra Location: Seating is accessible to all parts of the Orchestra without steps. There are no steps to the designated wheelchair seating location",
+    "mezzanine_location": "Mezzanine Location: Located on 2nd level, up 1 flight of stairs (31 steps). Please Note: On the Mezzanine level, there are approximately 2 steps down per row. Entrance to Mezzanine is behind row K",
+    "balcony_location": "",
+    "elevators": "None Available",
+    "restroom": "A wheelchair accessible restroom (unisex) is located on the main level. Water Fountain",
+    "wheelchair_locations": "S102 | S101, R101-102; S111 | S112, R109-110; R23 | R17-21; S4 | R6-8; S15 | S17, R13-15; S3 | S1, R5-7; S11 | S9, R9-11",
+    "aisle_transfer_locations": "N114 | N113; M28 | M26; O26 | O24; R1 | R3",
+    "architecture": "The Schoenfeld was the architect Herbert Krapp's first independent commission. The interior design motifs, including the Adamsesque detailing, subtly reflect those of the somewhat more ornate Booth and Shubert.",
+    "official_url": "https://www.shubert.nyc/theatres/gerald-schoenfeld/",
+    "official_title": "Gerald Schoenfeld Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 1084,
+    "sum_matches_total": true
+  },
+  {
+    "name": "John Golden Theatre",
+    "slug": "john-golden-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1927",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "252 West 45th Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "802"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "465"
+      },
+      {
+        "label": "Front Mezzanine",
+        "value": "110"
+      },
+      {
+        "label": "Rear Mezzanine",
+        "value": "227"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "15"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "5"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "9"
+      }
+    ],
+    "access_info": "Theatre is not completely wheelchair accessible. There are no steps into the theatre (where there are steps we are unable to provide assistance)",
+    "orchestra_location": "Seating is accessible to all parts of the orchestra without steps. Wheelchair seating is in the orchestra only",
+    "mezzanine_location": "Located on the second level, up three flights of stairs, 28 steps. Once on the Mezzanine level there are approximately 2 steps per row. Entrance to the Mezzanine is behind row D",
+    "balcony_location": "",
+    "elevators": "None Available",
+    "restroom": "Not wheelchair accessible. Restrooms located down 2 flights of steps (down 19 steps to lower level.) Wheelchair accessible restrooms located in the Schoenfeld Theatre. Water Fountain",
+    "wheelchair_locations": "E102 | E101, D101-102; E104 | E105, D103-104; O102 | O103, N101-102 | E120 | E119, D119-120; E122 | E123, D121-122",
+    "aisle_transfer_locations": "K2 | K4; L1 | L3, L101 | L102",
+    "architecture": "The Chanins hired the Shuberts' favorite architect, Herbert J. Krapp, to design their three-theatre complex. The Golden's interior has a Spanish influence, an example of the Mission Revival style popular on the West Coast. Interior features include rough plaster walls, wrought iron fixtures, spiraled columns, and ceiling arches.",
+    "official_url": "https://www.shubert.nyc/theatres/golden/",
+    "official_title": "John Golden Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 802,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Imperial Theatre",
+    "slug": "imperial-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1923",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "249 West 45th Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,445"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "747"
+      },
+      {
+        "label": "Front Mezzanine",
+        "value": "283"
+      },
+      {
+        "label": "Rear Mezzanine",
+        "value": "377"
+      },
+      {
+        "label": "Boxes",
+        "value": "20"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "18"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "5"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "15"
+      }
+    ],
+    "access_info": "Theatre is not completely wheelchair accessible. There are no steps into theatre from the sidewalk. Please be advised that where there are steps either into or within the theatre, we are unable to provide assistance",
+    "orchestra_location": "Orchestra Location: Seating is accessible to all parts of the Orchestra without steps. There are no steps to the designated wheelchair seating location",
+    "mezzanine_location": "Mezzanine Location: Located on the 2nd level: up 2 flights of stairs (23 steps). Please Note: On the Mezzanine or Balcony level, there are approximately 2 steps up/down per row. Entrance to Front Mezzanine is behind row F",
+    "balcony_location": "",
+    "elevators": "None Available",
+    "restroom": "There is a wheelchair accessible restroom (unisex) located on the main level",
+    "wheelchair_locations": "U1 | U3, T1-3; O24 | O22. O18-20; K27 | K21-25; O23 | N23-27; O21 | O15-19",
+    "aisle_transfer_locations": "R101 | R102; R2 | R4; R1 | R3; H22 | H20; K26 | K24; L27 | L25",
+    "architecture": "Like many other Shubert theatres, the Imperial was designed by Herbert Krapp in his trademark Adam-style. The recessed ceiling and ornamental panels that grace the walls are elaborately decorated with a number of motifs, including florals and geometrics. The rectangular auditorium is wider than it is deep, which allows most audience members to feel close to the stage and performers.",
+    "official_url": "https://www.shubert.nyc/theatres/imperial/",
+    "official_title": "Imperial Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 1427,
+    "sum_matches_total": false
+  },
+  {
+    "name": "James Earl Jones Theatre",
+    "slug": "james-earl-jones-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1912",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "138 West 48 Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,092"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "502"
+      },
+      {
+        "label": "Mezzanine",
+        "value": "264"
+      },
+      {
+        "label": "Balcony",
+        "value": "283"
+      },
+      {
+        "label": "Boxes",
+        "value": "24"
+      },
+      {
+        "label": "Standing",
+        "value": "19"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "28"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "7"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "11"
+      }
+    ],
+    "access_info": "Theatre is wheelchair accessible. There are no steps into the theatre",
+    "orchestra_location": "Orchestra Location: Seating is accessible to all parts of the Orchestra without steps",
+    "mezzanine_location": "Mezzanine Location: Accessible via elevator or up 25 steps. Please note: On the Mezzanine level there are approximately 2 steps down per row. Entrance to Mezzanine is behind Row H",
+    "balcony_location": "Balcony Location: Accessible via elevator or up 55 steps. Please note: On the Balcony level there are approximately 2 steps down per row. Entrance to Balcony is behind Row F.",
+    "elevators": "An elevator is available to access lower level restrooms, as well as the Mezzanine, and Balcony levels of the theatre",
+    "restroom": "Lower Lounge : Wheelchair accessible restrooms are available via elevator or down 19 steps",
+    "wheelchair_locations": "P11 | P13, 15, 17; P7 | P5, 3, 1; P106",
+    "aisle_transfer_locations": "O19 | O17; M1 | M3; K101",
+    "architecture": "The Jones is the only surviving, still active, legitimate theatre on Broadway designed by architect Thomas Lamb. Its classic exterior was inspired by the 18th century French Petit Trianon at Versailles. Architecture from the period of Louis XVI also inspired the interior. The lobby was constructed of Pavanozza marble with panels of Marie Antoinette plasterwork. The proscenium arch is composed of p",
+    "official_url": "https://www.shubert.nyc/theatres/james-earl-jones/",
+    "official_title": "James Earl Jones Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 1092,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Longacre Theatre",
+    "slug": "longacre-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1913",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "220 West 48th Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,077"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "508"
+      },
+      {
+        "label": "Mezzanine",
+        "value": "304"
+      },
+      {
+        "label": "Balcony",
+        "value": "249"
+      },
+      {
+        "label": "Boxes",
+        "value": "16"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "16"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "3"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "11"
+      }
+    ],
+    "access_info": "Theatre is not completely wheelchair accessible",
+    "orchestra_location": "Orchestra Location: Seating is accessible to all parts of the Orchestra without steps. Wheelchair seating in Orchestra Only",
+    "mezzanine_location": "Mezzanine Location: Second level - Up 2 flights of stairs",
+    "balcony_location": "Balcony Location: Third level - Up 4 flights of stairs from the Orchestra.",
+    "elevators": "Small elevator will not accommodate all wheelchairs. Elevator dimensions 45\"w x 41\"d with 32\" opening",
+    "restroom": "Accessible restroom available by elevator. (Please note size limitation above.) Ask for assistance at the theatre. Additional restrooms (non-accessible) are located 1 flight down 20 steps. Water Fountain",
+    "wheelchair_locations": "M102 | M103-105; K16 | K10-14; N115 | N112-114",
+    "aisle_transfer_locations": "M116 | M115; L101 | L102",
+    "architecture": "Henry B. Herts designed the Longacre, one of four currently operating Shubert playhouses that he designed. It boasts a French Neo-classical-style exterior and a Beaux Arts-style interior, but lacks some of the individuality and flair which characterized Herts' other designs.",
+    "official_url": "https://www.shubert.nyc/theatres/longacre/",
+    "official_title": "Longacre Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 1077,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Lyceum Theatre",
+    "slug": "lyceum-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1903",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "149 West 45th Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "922"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "409"
+      },
+      {
+        "label": "Mezzanine",
+        "value": "287"
+      },
+      {
+        "label": "Balcony",
+        "value": "210"
+      },
+      {
+        "label": "Boxes",
+        "value": "16"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "11"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "4"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "10"
+      }
+    ],
+    "access_info": "Theatre is not completely wheelchair accessible. There are no steps into the theatre from the sidewalk. Please be advised that where there are steps either into or within the theatre, we are unable to provide assistance",
+    "orchestra_location": "Orchestra Location: Seating is accessible to all parts of the Orchestra without steps. There are no steps to the designated wheelchair seating location",
+    "mezzanine_location": "Mezzanine Location: Located on the 2nd Level, up 2 flights of stairs from Orchestra. Please Note: On the Mezzanine Level, there are approximately 2 steps per row. Entrance to Mezzanine is behind row J",
+    "balcony_location": "Balcony Location: Located on the 3rd Level, up 4 flights of stairs from Orchestra. Please Note: On the Balcony Level, there are approximately 2 steps per row. Entrance to Balcony is behind row J.",
+    "elevators": "None Available. No steps into theatre",
+    "restroom": "There is a wheelchair accessible restroom. Water Fountain",
+    "wheelchair_locations": "O5 | O3, N5-7; I10 | O12-16; O6 | O4, N6-8; O9 | O11-15",
+    "aisle_transfer_locations": "L101 | L102; N1 | N3; N2 | N4",
+    "architecture": "Designed in the Beaux Arts style by architects Herts and Tallant, the building boasts a handsome gray limestone fa\u00e7ade with six ornate Corinthian columns. The foyer features two grand staircases leading to the mezzanine, and marble finished to approximate \"the marble of Athens.\" When it opened, the theatre featured a state-of-the-art ventilation system: the auditorium was kept cool in the summer a",
+    "official_url": "https://www.shubert.nyc/theatres/lyceum/",
+    "official_title": "Lyceum Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 922,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Majestic Theatre",
+    "slug": "majestic-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1927",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "245 West 44th Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,681"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "885"
+      },
+      {
+        "label": "Front Mezzanine",
+        "value": "292"
+      },
+      {
+        "label": "Rear Mezzanine",
+        "value": "436"
+      },
+      {
+        "label": "Boxes",
+        "value": "32"
+      },
+      {
+        "label": "Standing",
+        "value": "36"
+      }
+    ],
+    "included": [
+      {
+        "label": "Wheelchair",
+        "value": "4"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "17"
+      }
+    ],
+    "access_info": "Theatre is not completely wheelchair accessible. There are no steps into the theatre from the sidewalk. Please be advised that where there are steps either into or within the theatre, we are unable to provide assistance",
+    "orchestra_location": "Orchestra Location: There are steps to the Orchestra beginning with row I. There are no steps to the designated wheelchair seating location. No steps to rows AA - H",
+    "mezzanine_location": "Mezzanine Location: Located on 2nd level, up 3 flights (51 steps). Please Note: On the Mezzanine level, there are approximately 2 steps up/down per row. Entrance to Mezzanine is behind row G of the front Mezzanine",
+    "balcony_location": "",
+    "elevators": "",
+    "restroom": "There is a wheelchair accessible restroom",
+    "wheelchair_locations": "D18 | D12-16; C17 | D13-17; C18 | C12-16; C19 | B13-17",
+    "aisle_transfer_locations": "G2 | G4; F19 | F17; H1 | H3; W114 | W113; T1 | T3; V2 | V4",
+    "architecture": "The Chanins commissioned Herbert Krapp to design the theatre complex in what he called a \"modern Spanish\" style, complete with terra-cotta base and Spanish brick-wall ornamentation, and arched windows. The Majestic's exterior also includes a stylized Palladian motif above the entrance. The interior features the Adam-style detailing common in many Shubert houses. Decades before the current vogue fo",
+    "official_url": "https://www.shubert.nyc/theatres/majestic/",
+    "official_title": "Majestic Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 1681,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Music Box Theatre",
+    "slug": "music-box-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1921",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "239 West 45th Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,025"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "538"
+      },
+      {
+        "label": "Mezzanine",
+        "value": "455"
+      },
+      {
+        "label": "Boxes",
+        "value": "16"
+      },
+      {
+        "label": "Standing",
+        "value": "16"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "35"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "5"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "11"
+      }
+    ],
+    "access_info": "Theatre is not completely wheelchair accessible. There are no steps into the theatre from the sidewalk. Please be advised that where there are steps either into or within the theatre, we are unable to provide assistance",
+    "orchestra_location": "Orchestra Location: Seating is accessible to all parts of the Orchestra without steps. Wheelchair seating is available in the Orchestra only",
+    "mezzanine_location": "Mezzanine Location: Located up 2 flights of stairs (38 steps). Once on the Mezzanine level there are approximately two steps down per row. Entrance to the Mezzanine is behind row L",
+    "balcony_location": "",
+    "elevators": "None Available",
+    "restroom": "Wheelchair accessible restroom available (main floor). Water Fountain",
+    "wheelchair_locations": "L28 | K20 - 24; L24 | L18-22; L27 | L21-25 | N27 | N21-25; N28 | N24-26",
+    "aisle_transfer_locations": "J1 | J3; L114 | L113; J101 | J102; N101 | N102",
+    "architecture": "Because of its dainty, jewel-like qualities, the Music Box Theatre is aptly named. Designed by architect Charles Howard Crane in collaboration with E. George Kiehler, it was built in the neo-Georgian style, more in the manner of a dignified manor or country home than in the typical theatrical style of most other Broadway playhouses.",
+    "official_url": "https://www.shubert.nyc/theatres/music-box/",
+    "official_title": "Music Box Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 1025,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Shubert Theatre",
+    "slug": "shubert-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1913",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "225 West 44th Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,502"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "700"
+      },
+      {
+        "label": "Mezzanine",
+        "value": "410"
+      },
+      {
+        "label": "Balcony",
+        "value": "350"
+      },
+      {
+        "label": "Boxes",
+        "value": "16"
+      },
+      {
+        "label": "Standing",
+        "value": "26"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "28"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "7"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "16"
+      }
+    ],
+    "access_info": "Theatre is not completely wheelchair accessible. There are no steps into the theatre from the sidewalk. Please be advised that where there are steps either into or within the theatre, we are unable to provide assistance",
+    "orchestra_location": "Orchestra Location: Seating is accessible to all parts of the Orchestra without steps. There are no steps to the designated wheelchair seating location",
+    "mezzanine_location": "Mezzanine Location: Located on the 2nd level, up 2 flights of stairs (34 steps). Please Note: On the Mezzanine or Balcony level, there are approximately 2 steps per row. Entrance to Mezzanine is behind row K",
+    "balcony_location": "Balcony Location: Located on the 3rd level, up 3 flights of stairs (56 steps) from the Orchestra. Please Note: On the Mezzanine or Balcony level, there are approximately 2 steps per row. Entrance to Balcony is behind row J.",
+    "elevators": "None available",
+    "restroom": "There is no wheelchair accessible restroom in the theatre. Wheelchair accessible restrooms are located in the Sardi Building, across the street from the Shubert Theatre on the 4th floor. Front of house staff is available for assistance in crossing the street. Restrooms are down 1 flight of stairs fr",
+    "wheelchair_locations": "T101 | T102, S103-104; T2 | T4, S2-4; T13 | T11, T7-9; T17 | T19, S19-21; T113 | T112, S111-112; T1 | T3, S1-3; T23 | T21, S23-25",
+    "aisle_transfer_locations": "S101 |S102; S114 | S113; R2 | R4; R25 | R23; O26 | O24",
+    "architecture": "The Shubert and Booth theatres utilized an unusual design scheme, sharing an architecturally unified exterior (in the style of the \"Venetian Renaissance\"), but completely distinct interiors. The sgraffito (plaster frescoes created by etching plaster while it is still wet) that decorates the exterior was architect Henry B. Herts's unusual decorative solution to a statute in the city's building code",
+    "official_url": "https://www.shubert.nyc/theatres/shubert/",
+    "official_title": "Shubert Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 1502,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Winter Garden Theatre",
+    "slug": "winter-garden-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1911",
+    "roof_label": "Indoor",
+    "operator": "The Shubert Organization",
+    "street": "1634 Broadway",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,600"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "1045"
+      },
+      {
+        "label": "Mezzanine",
+        "value": "486"
+      },
+      {
+        "label": "Boxes",
+        "value": "36"
+      },
+      {
+        "label": "Standing",
+        "value": "33"
+      }
+    ],
+    "included": [
+      {
+        "label": "Orchestra Pit",
+        "value": "32"
+      },
+      {
+        "label": "Wheelchair",
+        "value": "20"
+      },
+      {
+        "label": "Aisle Transfer Arm",
+        "value": "16"
+      }
+    ],
+    "access_info": "Theatre is not completely wheelchair accessible. There are no steps into the theatre from the sidewalk. Please be advised that where there are steps, either into or within the theatre, we are unable to provide assistance",
+    "orchestra_location": "Orchestra Location: Seating is accessible to all parts of the Orchestra without steps. There are no steps in the designated wheelchair seating location",
+    "mezzanine_location": "Mezzanine Location: Located on the 2nd level - up 2 flights (34 steps). Please Note: On the Mezzanine level, there are approximately 2 steps down per row. Entrance to the Mezzanine is behind row K",
+    "balcony_location": "",
+    "elevators": "None available",
+    "restroom": "There is a wheelchair accessible restroom. Water Fountain",
+    "wheelchair_locations": "N101 | N102-104; R119 | R116-118, V102 | V101, U101-102, V104 | V105, U103-104; V116 | V117, U117-118; V14 | V12, U14-16; V13 | V15, U13-15; V3 | V1, U5-7; V6 | V4, U6-8; V7 | V9, U9-11; V20 | V18, U18-20; V24 |V26, U24-26; V34 | V30, U34-36, D19 | D13-17, G19-23; L33 | L27-31; D20 | D14-18; K32 | K26-30; P44 | P38-42; U42 | U40; T40-42",
+    "aisle_transfer_locations": "B1 | B3; B2 | B4; F1 | F3; H2 | H4; Q2 | Q4; L117 | L116; P101 | P102; S1 | S3; T101 | T102",
+    "architecture": "Architect William Albert Swasey converted the existing horse exchange building into a theatre by turning the showring into an auditorium with only one balcony, and decorating it with a garden motif. The existing space dictated that Swasey design a playhouse that was unusually wide (the proscenium opening is still the widest of all Shubert theatres), which brought the audience closer to the stage. ",
+    "official_url": "https://www.shubert.nyc/theatres/winter-garden/",
+    "official_title": "Winter Garden Theatre specs",
+    "publisher": "The Shubert Organization",
+    "section_sum": 1600,
+    "sum_matches_total": true
+  },
+  {
+    "name": "Stephen Sondheim Theatre",
+    "slug": "stephen-sondheim-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "",
+    "roof_label": "Indoor",
+    "operator": "Roundabout Theatre Company",
+    "street": "124 West 43rd Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,018"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "669"
+      },
+      {
+        "label": "Mezzanine",
+        "value": "349"
+      }
+    ],
+    "included": [],
+    "access_info": "Roundabout lists wheelchair accessible seating and assistive listening on the theatre page",
+    "orchestra_location": "",
+    "mezzanine_location": "",
+    "balcony_location": "",
+    "elevators": "All levels (Rear Mezzanine, Lounge/Restrooms, House Right Box, Rear Orchestra/Bar, and Front Orchestra/Accessible Restroom) except the House Left Box are accessible by elevator",
+    "restroom": "Accessible restrooms are located on the second level of the theatre",
+    "wheelchair_locations": "Six wheelchair accessible seats in the Orchestra (Row A Seats 7 and 8, Row T Seats 1 and 2, 13 and 14) and six wheelchair accessible seats in the mezzanine (Row JJ seats 102, 104, 114, 116, 15 and 16)",
+    "aisle_transfer_locations": "Six transfer seats (Row C seats 11 and 12, Row H Seats 1 and 2, and Row T seats 15 and 16). Two transfer seats in the mezzanine (Row JJ Seats 1 and 2). Additional transfer seats that require 1-4 steps: Row S Seats 1, 2, 101, and 117; Row AA Seats 13 and 14",
+    "architecture": "",
+    "official_url": "https://www.roundabouttheatre.org/theatres/stephen-sondheim-theatre/",
+    "official_title": "Stephen Sondheim Theatre",
+    "publisher": "Roundabout Theatre Company",
+    "section_sum": 1018,
+    "sum_matches_total": true,
+    "amenities_note": "The orchestra seats 669. The mezzanine seats 349."
+  },
+  {
+    "name": "Todd Haimes Theatre",
+    "slug": "todd-haimes-theatre",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1918",
+    "roof_label": "Indoor",
+    "operator": "Roundabout Theatre Company",
+    "street": "227 West 42nd Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "740"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "471"
+      },
+      {
+        "label": "Balcony",
+        "value": "269"
+      }
+    ],
+    "included": [],
+    "access_info": "Roundabout lists wheelchair accessible seating, assistive listening, and sign interpreted services on the theatre page",
+    "orchestra_location": "",
+    "mezzanine_location": "",
+    "balcony_location": "",
+    "elevators": "All levels in the theatre are accessible. Elevators bring you to the front and rear balcony",
+    "restroom": "Accessible restrooms are located on the lobby level (Level 1), rear balcony (Level B2) and in the Mustang Foundation Hub",
+    "wheelchair_locations": "Ten wheelchair accessible seats located in the orchestra (P 101 through 108; K19 and 20). Four wheelchair accessible seats located in the balcony (F 106, 108, 111, and 113)",
+    "aisle_transfer_locations": "Six transfer seats located in the orchestra (H 101 and 116, J 23 and 24, and L 101 and 115). Two transfer seats located in balcony (F 19 and 20)",
+    "architecture": "",
+    "official_url": "https://www.roundabouttheatre.org/theatres/todd-haimes-theatre/",
+    "official_title": "Todd Haimes Theatre",
+    "publisher": "Roundabout Theatre Company",
+    "section_sum": 740,
+    "sum_matches_total": true,
+    "amenities_note": "The orchestra seats 471. The balcony seats 269."
+  },
+  {
+    "name": "Studio 54",
+    "slug": "studio-54",
+    "city": "New York City",
+    "state": "New York",
+    "opened": "1927",
+    "roof_label": "Indoor",
+    "operator": "Roundabout Theatre Company",
+    "street": "254 West 54th Street",
+    "stage_type": "Proscenium",
+    "capacities": [
+      {
+        "label": "Listed capacity",
+        "value": "1,006"
+      }
+    ],
+    "levels": [
+      {
+        "label": "Orchestra",
+        "value": "519"
+      },
+      {
+        "label": "Mezzanine",
+        "value": "487"
+      }
+    ],
+    "included": [],
+    "access_info": "Roundabout lists wheelchair accessible seating and assistive listening on the theatre page. There are no elevators to the mezzanine level",
+    "orchestra_location": "",
+    "mezzanine_location": "There are NO elevators at Studio 54 to bring you to the mezzanine level, but there is an elevator to bring you down to Golden Lounge",
+    "balcony_location": "",
+    "elevators": "No elevators to the mezzanine level. An elevator serves Golden Lounge",
+    "restroom": "A single stall accessible restroom is located in the lobby, and another accessible stall restroom is at the front of the orchestra on the right hand side of the house",
+    "wheelchair_locations": "Six wheelchair accessible locations (A 7 and 8, B 9 and 11, B 10 and 12). If row AX is installed, two additional seats (AX 101 and 110)",
+    "aisle_transfer_locations": "Two transfer seats in the orchestra (A 1 and 2), and two transfer seats in the mezzanine (EE 101 and 102)",
+    "architecture": "",
+    "official_url": "https://www.roundabouttheatre.org/theatres/studio-54/",
+    "official_title": "Studio 54",
+    "publisher": "Roundabout Theatre Company",
+    "section_sum": 1006,
+    "sum_matches_total": true,
+    "amenities_note": "The orchestra seats 519. The mezzanine seats 487. Roundabout also describes the house as a 1000 seat theatre."
+  }
+]

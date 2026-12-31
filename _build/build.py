@@ -18,20 +18,23 @@ E = html.escape
 VENUES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "venues.json"), encoding="utf-8"))
 PAGES = []
 
-LEAGUE_ORDER = ["nfl", "mlb", "nba", "nhl", "college-football"]
+LEAGUE_ORDER = ["nfl", "mlb", "nba", "nhl", "college-football", "broadway"]
 LEAGUE_NAME = {
     "nfl": "NFL", "mlb": "MLB", "nba": "NBA", "nhl": "NHL", "college-football": "College football",
+    "broadway": "Broadway",
 }
 SPORT = {
     "nfl": "football", "college-football": "football", "mlb": "baseball", "nba": "basketball", "nhl": "hockey",
+    "broadway": "theater",
 }
 READ = {
     "football": "On a football seating chart, the closest straight on view of the whole field is the lowest seating level near midfield. The lowest seats in an end zone are close to one end of the field and far from the other. Upper levels sit higher and farther from the field.",
     "baseball": "On a baseball seating chart, seats in the lowest level directly behind home plate face the pitcher and the full field. Seats down the first base line or the third base line look across the diamond. Upper levels are farther from home plate. Outfield seats face back toward the infield.",
     "basketball": "On a basketball seating chart, the lowest seats at midcourt are the closest straight on view of the whole floor. The lowest seats behind a basket look at the near hoop from the baseline. Upper levels are higher.",
     "hockey": "On a hockey seating chart, the lowest seats at center ice are the closest straight on view of the whole rink. The lowest seats behind a goal look at the near net from the end. Upper levels are higher.",
+    "theater": "On a Broadway seating chart, the Orchestra is the lowest level and the closest straight on view of the stage. A Front Mezzanine sits above the Orchestra. A Rear Mezzanine or a Balcony sits higher and farther from the stage. Boxes sit at the sides.",
 }
-SURFACE = {"football": "Field", "baseball": "Diamond", "basketball": "Court", "hockey": "Rink"}
+SURFACE = {"football": "Field", "baseball": "Diamond", "basketball": "Court", "hockey": "Rink", "theater": "Stage"}
 STATE_CODE = {
     "Alabama": "al", "Arizona": "az", "Arkansas": "ar", "California": "ca", "Colorado": "co",
     "District of Columbia": "dc", "Florida": "fl", "Georgia": "ga", "Illinois": "il", "Indiana": "in",
@@ -42,7 +45,7 @@ STATE_CODE = {
     "Wisconsin": "wi",
 }
 LOGO = '<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#16382c"/><rect x="8" y="42" width="48" height="8" rx="2" fill="#e4a04a"/><rect x="12" y="16" width="10" height="18" rx="2" fill="#f6f3ec"/><rect x="27" y="16" width="10" height="18" rx="2" fill="#f6f3ec"/><rect x="42" y="16" width="10" height="18" rx="2" fill="#f6f3ec"/></svg>'
-NAV = [("/", "Home"), ("/venues/", "Venues"), ("/leagues/", "Leagues"), ("/states/", "States"), ("/guides/how-to-choose-a-seat/", "How to choose")]
+NAV = [("/", "Home"), ("/venues/", "Venues"), ("/leagues/broadway/", "Broadway"), ("/leagues/", "Leagues"), ("/states/", "States"), ("/guides/how-to-choose-a-seat/", "How to choose")]
 FOOT = [("About", "/about/"), ("Sources and methods", "/methodology/"), ("Editorial policy", "/editorial-policy/"),
         ("Image policy", "/image-policy/"), ("Terms of use", "/terms/"), ("Privacy", "/privacy/"),
         ("Disclaimer", "/disclaimer/"), ("Advertising disclosure", "/ad-disclosure/"),
@@ -212,7 +215,7 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, legal=False, index
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/">{LOGO}<span>{BRAND}</span></a><nav class="main" aria-label="Main">{nav}</nav></div></header>
 <main id="main" class="wrap">{crumbs_html(crumbs)}{body}<!-- ad-slot: below-content (reserved; no ad code) --></main>
-<footer class="site"><div class="wrap"><p class="fbrand"><strong>{BRAND}</strong> tells you which seats to pick at major US stadiums and arenas, and which to skip. Facts come from public lists and official pages. Section numbers are printed only when a source prints them. Layouts change, so check the venue's current chart before you buy.</p>
+<footer class="site"><div class="wrap"><p class="fbrand"><strong>{BRAND}</strong> tells you which seats to pick at major US stadiums, arenas, and Broadway theatres, and which to skip. Facts come from public lists and official pages. Section numbers are printed only when a source prints them. Layouts change, so check the venue's current chart before you buy.</p>
 <p class="flinks">{foot}</p>
 </div></footer>
 <script src="/assets/site.js?v=1" defer></script>{ga}{beacon}
@@ -294,6 +297,16 @@ def sources_html(sources, extra="", retrieved=None):
 
 def bowl(sport):
     label = SURFACE.get(sport, "Field")
+    if sport == "theater":
+        return '''<figure class="bowl"><figcaption><strong>Generic theatre house.</strong> This is our drawing, not the venue seating chart, and it has no section numbers. The lowest band is the Orchestra, closest to the stage. The upper band is farther away. <a href="/image-policy/">Image policy</a>.</figcaption>
+<svg viewBox="0 0 320 150" role="img"><title>Generic theatre seating</title>
+<rect x="36" y="18" width="248" height="100" rx="8" fill="#e7f3ee" stroke="#16382c" stroke-width="2"/>
+<rect x="56" y="36" width="208" height="48" rx="6" fill="#fff3df" stroke="#9a5b00" stroke-width="2"/>
+<rect x="88" y="108" width="144" height="22" rx="4" fill="#16382c"/>
+<text x="160" y="123" text-anchor="middle" fill="#f6f3ec" font-size="11" font-family="system-ui,sans-serif">Stage</text>
+<text x="160" y="64" text-anchor="middle" fill="#9a5b00" font-size="11" font-family="system-ui,sans-serif">Orchestra</text>
+<text x="160" y="34" text-anchor="middle" fill="#0f6e56" font-size="11" font-family="system-ui,sans-serif">Mezzanine / Balcony</text>
+</svg></figure>'''
     return '''<figure class="bowl"><figcaption><strong>Generic bowl.</strong> This is our drawing, not the venue seating chart, and it has no section numbers. The lowest band is closest to the %s. The upper band is farther away. <a href="/image-policy/">Image policy</a>.</figcaption>
 <svg viewBox="0 0 320 150" role="img"><title>Generic seating bowl</title>
 <rect x="40" y="28" width="240" height="94" rx="46" fill="#e7f3ee" stroke="#16382c" stroke-width="2"/>
@@ -318,6 +331,8 @@ def sun_text(v):
     if key == "fixed":
         return "The source list classifies the roof as fixed, a roof that does not open. Sun and rain are not seating factors the way they are at an open air park."
     if key == "indoor":
+        if "broadway" in leagues_of(v):
+            return "This building is an indoor theatre on the official page. Shade is not a seating factor."
         return "This building is an indoor arena on the league arena list. The sources do not publish a shade chart by section, so this page does not name sunny seats."
     return "The stadium list we used does not state a roof type, so this page does not make a sun or shade claim."
 
@@ -341,6 +356,8 @@ def value_text(v):
 
 def who_text(v):
     leagues = ", ".join(LEAGUE_NAME[lg] for lg in leagues_of(v))
+    if "broadway" in leagues_of(v):
+        return "Operator on the source list: %s. Category: %s." % (team_list(v), leagues)
     return "Home teams on the source list: %s. League: %s." % (team_list(v), leagues)
 
 def pairs_for(v):
@@ -379,7 +396,8 @@ def venue_page(v):
         quick = "<ul>" + "".join("<li><strong>%s</strong> %s</li>" % (lab, E(txt)) for lab, txt in [
             ("Best view.", best_text(v)), ("Sun and roof.", sun_text(v)), ("Skip.", skip_text(v)),
             ("Accessible seating.", access_text(v)), ("Value.", value_text(v))]) + "</ul>"
-    rows = [("Place", place(v)), ("Home teams", team_list(v)), ("Opened", v["opened"] or "Not stated"),
+    home_label = "Operator" if "broadway" in leagues_of(v) else "Home teams"
+    rows = [("Place", place(v)), (home_label, team_list(v)), ("Opened", v["opened"] or "Not stated"),
             ("Roof on the source list", v["roof_label"] or "Not stated")]
     for c in v["capacities"]:
         rows.append((c["label"], c["value"]))
@@ -393,7 +411,8 @@ def venue_page(v):
     sib = siblings(v)
     links = []
     for lgx in leagues_of(v):
-        links.append('<a href="/leagues/%s/">%s venues</a>' % (lgx, LEAGUE_NAME[lgx]))
+        label = "%s theatres" % LEAGUE_NAME[lgx] if lgx == "broadway" else "%s venues" % LEAGUE_NAME[lgx]
+        links.append('<a href="/leagues/%s/">%s</a>' % (lgx, label))
     links.append('<a href="/states/%s/">%s</a>' % (state_slug(v), v["state"]))
     links.append('<a href="/cities/%s/">%s</a>' % (city_slug(v), v["city"]))
     for s in sib:
@@ -406,13 +425,17 @@ def venue_page(v):
               '<a href="/guides/shade-and-sun/">Shade and sun</a>',
               '<a href="/guides/sections-to-skip/">Sections to skip</a>',
               '<a href="/guides/accessible-seating/">Accessible seating</a>']
-    if up:
+    if up and "broadway" not in leagues_of(v):
         links.insert(0, '<a href="/guides/best-view-of-the-field/">Where to sit to see the whole field</a>')
     where = "the Bronx, New York" if v["city"] == "Bronx" else place(v)
     verified = up["verified"] if up else config.VERIFIED
     photo = up.get("photo", "") if up else ""
-    intro = "%s in %s is listed as home to %s. %s. Roof on the source list: %s." % (
-        v["name"], where, team_list(v), cap_list(v), v["roof_label"] or "not stated")
+    if "broadway" in leagues_of(v):
+        intro = "%s in %s is operated by %s. %s. Roof on the source list: %s." % (
+            v["name"], where, team_list(v), cap_list(v), v["roof_label"] or "not stated")
+    else:
+        intro = "%s in %s is listed as home to %s. %s. Roof on the source list: %s." % (
+            v["name"], where, team_list(v), cap_list(v), v["roof_label"] or "not stated")
     body = '''<article class="prose wide"><h1>Which seats are best at %s?</h1>
 <p class="byline">By %s. Last verified %s.</p>
 <p class="chips">%s</p>
@@ -438,7 +461,7 @@ def venue_page(v):
 %s
 </article>''' % (E(v["name"]), BRAND, verified, chips, photo, quick, E(intro), bowl(sports_of(v)[0]),
                  E(best_text(v)), notes + "<!--upgrade-->", E(v["name"]), table, config.VERIFIED,
-                 " · ".join(links), (up["end"] if up else "") + faq_html(pairs), sources_html(list(v["sources"]) + (up["sources"] if up else [])))
+                 " · ".join(links), (up["end"] if up else "") + faq_html(pairs), sources_html(list(v["sources"]) + (up["sources"] if up else []), retrieved=(up.get("verified") if up else None)))
     body = body.replace("<!--upgrade-->", up["html"] if up else "")
     if up:
         body = body.replace('<article class="prose wide">', '<article class="prose wide" data-sourced-sections="yes">', 1)
@@ -477,11 +500,12 @@ RELATED = ('<p>Related: <a href="/guides/how-to-choose-a-seat/">How to choose a 
            ' · <a href="/guides/accessible-seating/">Accessible seating</a>'
            ' · <a href="/guides/club-seats/">What club seats include</a></p>')
 
-def hub_page(path, title, desc, h1, intro, items, crumbs, pairs, mod=None, verified=None, extra=""):
+def hub_page(path, title, desc, h1, intro, items, crumbs, pairs, mod=None, verified=None, extra="", skip_cards=False):
     # Venue pages carry the external list sources. Hubs link back to those pages and to the guides.
     # extra is empty for unchanged hubs, so their HTML stays the same.
-    body = '<article class="prose wide"><h1>%s</h1><p class="byline">By %s. Last verified %s.</p><p>%s</p>%s<ul class="cards">%s</ul>%s%s<p>Each venue page lists the public list and the official page we checked. <a href="/methodology/">Sources and methods</a>.</p></article>' % (
-        E(h1), BRAND, verified or config.VERIFIED, intro, extra, "".join(card(v) for v in items), RELATED, faq_html(pairs))
+    cards = "" if skip_cards else '<ul class="cards">%s</ul>' % "".join(card(v) for v in items)
+    body = '<article class="prose wide"><h1>%s</h1><p class="byline">By %s. Last verified %s.</p><p>%s</p>%s%s%s%s<p>Each venue page lists the public list and the official page we checked. <a href="/methodology/">Sources and methods</a>.</p></article>' % (
+        E(h1), BRAND, verified or config.VERIFIED, intro, extra, cards, RELATED, faq_html(pairs))
     write(path, page(path, title, desc, body, crumbs, [article(h1, path, mod=mod, published=config.PUBLISHED if mod else None), faq_ld(pairs)], mod=mod))
 
 def build_hubs():
@@ -489,17 +513,20 @@ def build_hubs():
     bits = []
     for lg in LEAGUE_ORDER:
         vs = by_league(lg)
-        bits.append('<li class="card"><h2><a href="/leagues/%s/">%s</a></h2><p>%d venues. %s</p></li>' % (
-            lg, LEAGUE_NAME[lg], len(vs), E(", ".join(v["name"] for v in vs[:4])) + ("." if len(vs) <= 4 else "...")))
-    intro = "League hubs group every venue in this guide. A shared arena can appear under both the NBA and the NHL."
+        kind = "theatres" if lg == "broadway" else "venues"
+        bits.append('<li class="card"><h2><a href="/leagues/%s/">%s</a></h2><p>%d %s. %s</p></li>' % (
+            lg, LEAGUE_NAME[lg], len(vs), kind, E(", ".join(v["name"] for v in vs[:4])) + ("." if len(vs) <= 4 else "...")))
+    intro = "League hubs group every venue in this guide. A shared arena can appear under both the NBA and the NHL. Broadway theatres sit in their own hub."
     pairs = [("Which league list should I use?",
-              "Open the league for the game you are attending. A shared arena can appear under both the NBA and the NHL.")]
+              "Open the league for the game you are attending, or open Broadway for a theatre seat guide. A shared arena can appear under both the NBA and the NHL.")]
     body = '<article class="prose wide"><h1>Venues by league</h1><p>%s</p><ul class="cards">%s</ul>%s%s</article>' % (intro, "".join(bits), RELATED, faq_html(pairs))
     write("/leagues/", page("/leagues/", "Venues by League | Which Seating",
-                            "Which seats to pick at NFL, MLB, NBA, NHL, and college football venues, grouped by league.",
+                            "Which seats to pick at NFL, MLB, NBA, NHL, college football, and Broadway venues, grouped by league.",
                             body, [("/", "Home"), ("/leagues/", "Leagues")], [article("Venues by league", "/leagues/"), faq_ld(pairs)]))
     import refresh_20261121 as run21
+    import refresh_broadway as broadway
     _league21 = run21.leagues(next_reads, compare_box, hero_photo)
+    _broadway = broadway.hub(next_reads, compare_box)
     for lg in LEAGUE_ORDER:
         vs = by_league(lg)
         path = "/leagues/%s/" % lg
@@ -521,6 +548,7 @@ def build_hubs():
         title = "%s Seat Guides | Which Seating" % LEAGUE_NAME[lg]
         desc = "Which seats to pick at %s venues. Capacity and roof come from the public list." % LEAGUE_NAME[lg]
         mod = config.RUN_20 if lg == "mlb" else None
+        skip_cards = False
         if lg in ("nba", "college-football"):
             pack = _league21[lg]
             h1 = pack["h1"]
@@ -531,9 +559,20 @@ def build_hubs():
             mod = pack["mod"]
             title = pack["title"]
             desc = pack["desc"]
+        if lg == "broadway":
+            pack = _broadway
+            h1 = pack["h1"]
+            intro = pack["intro"]
+            pairs = pack["pairs"]
+            extra = pack["extra"]
+            verified = pack["verified"]
+            mod = pack["mod"]
+            title = pack["title"]
+            desc = pack["desc"]
+            skip_cards = pack.get("skip_default_cards", False)
         hub_page(path, title, desc, h1, intro,
                  vs, [("/", "Home"), ("/leagues/", "Leagues"), (path, LEAGUE_NAME[lg])], pairs,
-                 mod=mod, verified=verified, extra=extra)
+                 mod=mod, verified=verified, extra=extra, skip_cards=skip_cards)
     # states
     states = {}
     cities = {}
@@ -591,11 +630,11 @@ def venues_index():
             bits.append('<li><a href="/venues/%s/">%s</a></li>' % (v["slug"], E(v["name"])))
         bits.append("</ul>")
     pairs = [("Which venue should I open?",
-              "Open the stadium or arena where you have tickets. Each page covers capacity, roof, and how to read the chart. Section numbers are printed only when a source prints them.")]
-    body = '<article class="prose wide"><h1>All venues</h1><p>%d stadium and arena guides. Pick one, or use the <a href="/leagues/">leagues</a>, <a href="/states/">states</a>, and <a href="/cities/">cities</a>.</p>%s%s%s</article>' % (
+              "Open the stadium, arena, or Broadway theatre where you have tickets. Each page covers capacity, roof, and how to read the chart. Section numbers are printed only when a source prints them.")]
+    body = '<article class="prose wide"><h1>All venues</h1><p>%d stadium, arena, and Broadway theatre guides. Pick one, or use the <a href="/leagues/">leagues</a>, <a href="/leagues/broadway/">Broadway</a>, <a href="/states/">states</a>, and <a href="/cities/">cities</a>.</p>%s%s%s</article>' % (
         len(VENUES), "".join(bits), RELATED, faq_html(pairs))
-    write("/venues/", page("/venues/", "All Stadium and Arena Seat Guides",
-                           "Which seats to pick at every NFL, MLB, NBA, NHL, and college venue in this guide.",
+    write("/venues/", page("/venues/", "All Stadium, Arena, and Theatre Seat Guides",
+                           "Which seats to pick at every NFL, MLB, NBA, NHL, college, and Broadway venue in this guide.",
                            body, [("/", "Home"), ("/venues/", "Venues")], [article("All venues", "/venues/"), faq_ld(pairs)]))
 
 def picker_html():
@@ -621,10 +660,12 @@ def home():
         links = ", ".join('<a href="/venues/%s/">%s</a>' % (v["slug"], E(v["name"])) for v in vs[:6])
         cards.append('<li class="card"><h3><a href="/leagues/%s/">%s</a></h3><p>%s</p><p><a href="/leagues/%s/">All %d</a></p></li>' % (
             lg, LEAGUE_NAME[lg], links, lg, len(vs)))
+    broadway_n = len(by_league("broadway"))
+    sport_n = len(VENUES) - broadway_n
     body = '''<section class="hero"><h1>Which seats should you pick?</h1>
-<p class="answer">Seat guides for %d major US stadiums and arenas. Each page answers one question: which seats are the best at that building, and which should you skip? We use public stadium lists and the venue's own page when we could open one. If a section number is not in those sources, it is not on the page.</p>
+<p class="answer">Seat guides for %d major US stadiums, arenas, and Broadway theatres. Each page answers one question: which seats are the best at that building, and which should you skip? We use public stadium lists and the venue's own page when we could open one. If a section number is not in those sources, it is not on the page.</p>
 %s
-<p class="btnrow"><a class="btn" href="/venues/">Browse every venue</a> <a class="btn alt" href="/guides/how-to-choose-a-seat/">How to choose a seat</a></p>
+<p class="btnrow"><a class="btn" href="/venues/">Browse every venue</a> <a class="btn alt" href="/leagues/broadway/">Broadway theatres</a> <a class="btn alt" href="/guides/how-to-choose-a-seat/">How to choose a seat</a></p>
 </section>
 <h2>Venues by league</h2><ul class="cards">%s</ul>
 <h2>Guides</h2><ul class="cols">
@@ -636,11 +677,12 @@ def home():
 <li><a href="/guides/club-seats/">What club seats include</a></li>
 %s<li><a href="/guides/nfl-stadiums-with-a-roof/">Which NFL stadiums have a roof</a></li>
 <li><a href="/guides/mlb-ballparks-with-a-retractable-roof/">Which MLB ballparks have a retractable roof</a></li>
+<li><a href="/leagues/broadway/">Broadway theatres</a></li>
 <li><a href="/states/">Browse by state</a></li>
 <li><a href="/cities/">Browse by city</a></li>
 </ul>
 <h2>How a page is built</h2>
-<p>We copy capacity, roof, year opened, and home teams from a public list, and we link the official page when a check on %s got a response. We do not invent section numbers, shade maps, or obstructed view lists. <a href="/methodology/">Sources and methods</a>.</p>''' % (
+<p>We copy capacity, roof, year opened, and home teams from a public list, and we link the official page when a check on %s got a response. Broadway pages copy capacity and seating levels from official theatre pages. We do not invent section numbers, shade maps, or obstructed view lists. <a href="/methodology/">Sources and methods</a>.</p>''' % (
         len(VENUES), picker_html(), "".join(cards),
         '<li><a href="/guides/obstructed-view-seats/">How to spot an obstructed view seat</a></li>\n'
         if os.path.isfile(os.path.join(ROOT, "assets/images/stadium-pillar-view.png")) else "",
@@ -651,12 +693,12 @@ def home():
         ("Which seats should I pick?",
          "Open the venue you are attending. The page tells you how to read that chart, and which seats to skip when the ticket says limited view, obstructed view, or partial view. Section numbers appear only when a source prints them."),
         ("Which venues does this guide cover?",
-         "This guide covers %d major US stadiums and arenas in the NFL, MLB, NBA, NHL, and college football. A building used by two teams has one page." % len(VENUES)),
+         "This guide covers %d major US stadiums and arenas in the NFL, MLB, NBA, NHL, and college football, plus %d Broadway theatres with official capacity tables. A building used by two teams has one page." % (sport_n, broadway_n)),
     ]
     body += faq_html(pairs)
-    desc = "Which seats to pick at major US stadiums and arenas, and which to skip. Sourced guides for NFL, MLB, NBA, NHL, and college."
+    desc = "Which seats to pick at major US stadiums, arenas, and Broadway theatres. Sourced guides for NFL, MLB, NBA, NHL, college, and Broadway."
     write("/", page("/", "Which Seating: Best Seats at US Stadiums and Arenas", desc, body, extra_ld=[
-        article("Which seats should you pick?", "/", mod=config.RUN_20, published=config.PUBLISHED), faq_ld(pairs)], mod=config.RUN_20))
+        article("Which seats should you pick?", "/", mod=config.RUN_31, published=config.PUBLISHED), faq_ld(pairs)], mod=config.RUN_31))
 
 def guide(path, title, h1, desc, body_html, pairs, sources, mod=None, published=None,
           verified=None, image=None, sources_retrieved=None):
@@ -994,11 +1036,11 @@ def static_pages():
 <p>If a venue publishes a section fact we missed, or a fact on a page is wrong, email <a href="mailto:%s">%s</a> with the page address and the source. We correct verified mistakes.</p>''' % (config.VERIFIED, config.CONTACT_EMAIL, config.CONTACT_EMAIL))
     # editorial policy contains the email. It is a legal page. Good.
     # But "Joshua" appears in the legal line which is added by legal_wrap, and also "Joshua Israel Ventures LLC" in the first paragraph. Good.
-    body = '''<p>Which Seating is an independent guide to seats at major US stadiums and arenas. Ticket maps show every section. We answer a smaller question: where to start, and what to skip, using facts we can cite.</p>
+    body = '''<p>Which Seating is an independent guide to seats at major US stadiums, arenas, and Broadway theatres. Ticket maps show every section. We answer a smaller question: where to start, and what to skip, using facts we can cite.</p>
 <h2>What we cover</h2>
-<p>%d venues across the NFL, MLB, NBA, NHL, and major college football stadiums. A building shared by two teams has one page.</p>
+<p>%d venues across the NFL, MLB, NBA, NHL, major college football stadiums, and Broadway theatres with official capacity tables. A building shared by two teams has one page.</p>
 <h2>How we work</h2>
-<p>Every venue page starts from a public list and, when we could open one, the venue's own page. We write the reading method ourselves and we label it as a method. See <a href="/methodology/">sources and methods</a> and the <a href="/editorial-policy/">editorial policy</a>.</p>
+<p>Every venue page starts from a public list and, when we could open one, the venue's own page. Broadway pages start from official theatre specs pages. We write the reading method ourselves and we label it as a method. See <a href="/methodology/">sources and methods</a> and the <a href="/editorial-policy/">editorial policy</a>.</p>
 <h2>Independence</h2>
 <p>Which Seating is not affiliated with any team, league, venue, or ticket seller. It is the stadium companion to <a href="https://whichcabin.com/">Which Cabin</a>.</p>
 <p>See a mistake after a renovation? <a href="/contact/">Write to us</a>.</p>''' % len(VENUES)
@@ -1016,22 +1058,25 @@ def static_pages():
 <li><a href="https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_FBS_football_stadiums" rel="nofollow noopener">List of NCAA Division I FBS football stadiums</a></li>
 </ul>
 <p>MLB parks also link the team's ballpark page on MLB.com and the <a href="https://www.mlb.com/fans/ballpark-guides/mlb" rel="nofollow noopener">MLB.com ballpark guide directory</a>. NBA arenas also cite the <a href="https://www.nba.com/news/all-30-nba-arenas-by-team" rel="nofollow noopener">NBA.com arena list</a> updated 28 Oct 2026. Official venue URLs were kept only when a request on %s returned a page.</p>
+<h2>Broadway theatres</h2>
+<p>Broadway capacity, seating levels, wheelchair counts, aisle transfer counts, and access lines come from official theatre pages retrieved %s. Shubert houses use the theatre specs and access blocks on <a href="https://www.shubert.nyc/theatres/" rel="nofollow noopener">shubert.nyc</a> and the <a href="https://www.shubert.nyc/accessibility/" rel="nofollow noopener">Shubert Audience Services</a> page. Roundabout houses use the venue pages on <a href="https://www.roundabouttheatre.org/theatres/" rel="nofollow noopener">roundabouttheatre.org</a>. A Broadway house without an open official capacity table is left out.</p>
 <h2>The reading method</h2>
-<p>The "how to read the chart" paragraph is ours. It describes where a straight on view sits on a normal chart for that sport. It is not a section list. The generic bowl drawing is ours too. It is not a copy of any venue map.</p>
+<p>The "how to read the chart" paragraph is ours. It describes where a straight on view sits on a normal chart for that sport or theatre house. It is not a section list. The generic bowl drawing is ours too. It is not a copy of any venue map.</p>
 <h2>What we leave out</h2>
-<p>Section numbers, shade maps, obstructed lists, accessible section numbers, and prices, unless a source on that page states them. College roof type is left out because the FBS list has no roof column. Canadian stadiums are left out of this US guide. Rogers Centre is the MLB park we skipped for that reason.</p>
+<p>Section numbers, shade maps, obstructed lists, accessible section numbers, and prices, unless a source on that page states them. College roof type is left out because the FBS list has no roof column. Canadian stadiums are left out of this US guide. Rogers Centre is the MLB park we skipped for that reason. Broadway rankings for view or value are left out because the official pages do not print them.</p>
 <h2>Names</h2>
 <p>We use the name on the list. Where an official page uses a 2026 name, we follow that page and say so. Reliant Stadium, Highmark Stadium, and the Utah Mammoth are examples, and each page cites the page we opened.</p>
 <h2>Updates</h2>
-<p><a href="/contact/">Report an error</a> and we will re-check the source. We change the verified date when we do.</p>''' % (config.VERIFIED, config.VERIFIED)
+<p><a href="/contact/">Report an error</a> and we will re-check the source. We change the verified date when we do.</p>''' % (config.VERIFIED, config.VERIFIED, config.VERIFIED_31)
     write("/methodology/", page("/methodology/", "Sources and Methods | Which Seating",
-                                "Where Which Seating's stadium facts come from, and what we refuse to guess.",
+                                "Where Which Seating's stadium and theatre facts come from, and what we refuse to guess.",
                                 '<article class="prose"><h1>Sources and methods</h1>%s</article>' % meth,
                                 [("/", "Home"), ("/methodology/", "Sources and methods")],
-                                [article("Sources and methods", "/methodology/")]))
+                                [article("Sources and methods", "/methodology/", mod=config.RUN_31, published=config.PUBLISHED)],
+                                mod=config.RUN_31))
     img = '''<p>Last updated %s.</p>
 <h2>Diagrams</h2>
-<p>The bowl drawing on a venue page is an original diagram. It is not a copy of a seating chart, a broadcast graphic, or a team map. The caption on that drawing links to this page.</p>
+<p>The bowl drawing on a venue page is an original diagram. Theatre pages use a matching house diagram. It is not a copy of a seating chart, a broadcast graphic, or a team map. The caption on that drawing links to this page.</p>
 <h2>Photos</h2>
 <p>Guide articles may use one realistic news style thumbnail. The caption says AI-generated image and links to this policy. Those images do not depict a real person, a readable logo, or a copied seat chart. The site logo and the default social card are simple seat drawings we made for the site.</p>
 <h2>AI-generated images</h2>
@@ -1178,11 +1223,23 @@ def finish():
     print(len(VENUES), "venues;", len(PAGES), "indexable URLs;", "LAUNCH" if LAUNCH else "NOINDEX")
 
 def main():
-    global VENUE_UPGRADES
+    global VENUES, VENUE_UPGRADES
     import refresh_20261120 as run20
     import refresh_20261121 as run21
+    import refresh_broadway as broadway
+    # Append Broadway theatres once per process. Re-running main in tests would
+    # duplicate them, so guard on slug.
+    existing = {v["slug"] for v in VENUES}
+    for rec in broadway.theater_records():
+        if rec["slug"] not in existing:
+            # Drop builder-only payload before the shared venue template runs.
+            rec = {k: v for k, v in rec.items() if not k.startswith("_")}
+            VENUES.append(rec)
+            existing.add(rec["slug"])
+    VENUES.sort(key=lambda v: v["name"].casefold())
     VENUE_UPGRADES = run20.venues(next_reads, compare_box)
     VENUE_UPGRADES.update(run21.venues(next_reads, compare_box, hero_photo))
+    VENUE_UPGRADES.update(broadway.venues(next_reads, compare_box, hero_photo))
     for v in VENUES:
         venue_page(v)
     venues_index()
