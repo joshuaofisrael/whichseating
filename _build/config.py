@@ -26,6 +26,10 @@ VERIFIED_20 = "20 Nov 2026"
 RUN_21 = "2026-11-21"
 VERIFIED_21 = "21 Nov 2026"
 
+# 31 Dec 2026 Broadway theatre run. Same rule: only pages whose facts changed.
+RUN_31 = "2026-12-31"
+VERIFIED_31 = "31 Dec 2026"
+
 SITE = "whichseating.com"
 BASE_URL = "https://whichseating.com/"
 BRAND = "Which Seating"

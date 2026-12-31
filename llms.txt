@@ -22,6 +22,7 @@ Independent. Not affiliated with any team, league, or venue.
 - [AT&T Stadium](https://whichseating.com/venues/at-and-t-stadium/) (Dallas Cowboys): Listed capacity 80,000
 - [Acrisure Stadium](https://whichseating.com/venues/acrisure-stadium/) (Pittsburgh Steelers): Listed capacity 68,984
 - [Allegiant Stadium](https://whichseating.com/venues/allegiant-stadium/) (Las Vegas Raiders): Listed capacity 66,000
+- [Ambassador Theatre](https://whichseating.com/venues/ambassador-theatre/) (The Shubert Organization): Listed capacity 1,114
 - [Amerant Bank Arena](https://whichseating.com/venues/amerant-bank-arena/) (Florida Panthers): Hockey capacity 19,250
 - [American Airlines Center](https://whichseating.com/venues/american-airlines-center/) (Dallas Mavericks and Dallas Stars): Basketball capacity 19,200; Hockey capacity 18,532
 - [American Family Field](https://whichseating.com/venues/american-family-field/) (Milwaukee Brewers): Listed capacity 41,900
@@ -31,8 +32,13 @@ Independent. Not affiliated with any team, league, or venue.
 - [Bank of America Stadium](https://whichseating.com/venues/bank-of-america-stadium/) (Carolina Panthers): Listed capacity 75,037
 - [Barclays Center](https://whichseating.com/venues/barclays-center/) (Brooklyn Nets): Basketball capacity 17,732
 - [Beaver Stadium](https://whichseating.com/venues/beaver-stadium/) (Penn State): Listed capacity 106,572
+- [Belasco Theatre](https://whichseating.com/venues/belasco-theatre/) (The Shubert Organization): Listed capacity 1,059
 - [Benchmark International Arena](https://whichseating.com/venues/benchmark-international-arena/) (Tampa Bay Lightning): Hockey capacity 19,092
+- [Bernard B. Jacobs Theatre](https://whichseating.com/venues/bernard-b-jacobs-theatre/) (The Shubert Organization): Listed capacity 1,092
+- [Booth Theatre](https://whichseating.com/venues/booth-theatre/) (The Shubert Organization): Listed capacity 800
 - [Bridgestone Arena](https://whichseating.com/venues/bridgestone-arena/) (Nashville Predators): Hockey capacity 17,159
+- [Broadhurst Theatre](https://whichseating.com/venues/broadhurst-theatre/) (The Shubert Organization): Listed capacity 1,218
+- [Broadway Theatre](https://whichseating.com/venues/broadway-theatre/) (The Shubert Organization): Listed capacity 1,763
 - [Busch Stadium](https://whichseating.com/venues/busch-stadium/) (St. Louis Cardinals): Listed capacity 44,383
 - [Caesars Superdome](https://whichseating.com/venues/caesars-superdome/) (New Orleans Saints): Listed capacity 73,208
 - [Capital One Arena](https://whichseating.com/venues/capital-one-arena/) (Washington Wizards and Washington Capitals): Basketball capacity 20,333; Hockey capacity 18,573
@@ -50,6 +56,7 @@ Independent. Not affiliated with any team, league, or venue.
 - [Dodger Stadium](https://whichseating.com/venues/dodger-stadium/) (Los Angeles Dodgers): Listed capacity 56,000
 - [Empower Field at Mile High](https://whichseating.com/venues/empower-field-at-mile-high/) (Denver Broncos): Listed capacity 76,125
 - [Enterprise Center](https://whichseating.com/venues/enterprise-center/) (St. Louis Blues): Hockey capacity 18,096
+- [Ethel Barrymore Theatre](https://whichseating.com/venues/ethel-barrymore-theatre/) (The Shubert Organization): Listed capacity 1,058
 - [EverBank Stadium](https://whichseating.com/venues/everbank-stadium/) (Jacksonville Jaguars): Listed capacity 69,132
 - [FedExForum](https://whichseating.com/venues/fedexforum/) (Memphis Grizzlies): Basketball capacity 17,794
 - [Fenway Park](https://whichseating.com/venues/fenway-park/) (Boston Red Sox): Listed capacity 37,755
@@ -59,6 +66,7 @@ Independent. Not affiliated with any team, league, or venue.
 - [Frost Bank Center](https://whichseating.com/venues/frost-bank-center/) (San Antonio Spurs): Basketball capacity 18,354
 - [Gainbridge Fieldhouse](https://whichseating.com/venues/gainbridge-fieldhouse/) (Indiana Pacers): Basketball capacity 17,923
 - [Gaylord Family Oklahoma Memorial Stadium](https://whichseating.com/venues/gaylord-family-oklahoma-memorial-stadium/) (Oklahoma): Listed capacity 80,126
+- [Gerald Schoenfeld Theatre](https://whichseating.com/venues/gerald-schoenfeld-theatre/) (The Shubert Organization): Listed capacity 1,084
 - [Gillette Stadium](https://whichseating.com/venues/gillette-stadium/) (New England Patriots): Listed capacity 66,829
 - [Globe Life Field](https://whichseating.com/venues/globe-life-field/) (Texas Rangers): Listed capacity 40,300
 - [Golden 1 Center](https://whichseating.com/venues/golden-1-center/) (Sacramento Kings): Basketball capacity 17,611
@@ -68,7 +76,10 @@ Independent. Not affiliated with any team, league, or venue.
 - [Highmark Stadium](https://whichseating.com/venues/highmark-stadium/) (Buffalo Bills): Listed capacity 60,108
 - [Honda Center](https://whichseating.com/venues/honda-center/) (Anaheim Ducks): Hockey capacity 17,174
 - [Huntington Bank Field](https://whichseating.com/venues/huntington-bank-field/) (Cleveland Browns): Listed capacity 67,895
+- [Imperial Theatre](https://whichseating.com/venues/imperial-theatre/) (The Shubert Organization): Listed capacity 1,445
 - [Intuit Dome](https://whichseating.com/venues/intuit-dome/) (Los Angeles Clippers): Basketball capacity 18,000
+- [James Earl Jones Theatre](https://whichseating.com/venues/james-earl-jones-theatre/) (The Shubert Organization): Listed capacity 1,092
+- [John Golden Theatre](https://whichseating.com/venues/john-golden-theatre/) (The Shubert Organization): Listed capacity 802
 - [Kaseya Center](https://whichseating.com/venues/kaseya-center/) (Miami Heat): Basketball capacity 19,600
 - [Kauffman Stadium](https://whichseating.com/venues/kauffman-stadium/) (Kansas City Royals): Listed capacity 37,903
 - [KeyBank Center](https://whichseating.com/venues/keybank-center/) (Buffalo Sabres): Hockey capacity 19,070
@@ -79,16 +90,20 @@ Independent. Not affiliated with any team, league, or venue.
 - [Lincoln Financial Field](https://whichseating.com/venues/lincoln-financial-field/) (Philadelphia Eagles): Listed capacity 69,596
 - [Little Caesars Arena](https://whichseating.com/venues/little-caesars-arena/) (Detroit Pistons and Detroit Red Wings): Basketball capacity 20,332; Hockey capacity 19,515
 - [LoanDepot Park](https://whichseating.com/venues/loandepot-park/) (Miami Marlins): Listed capacity 36,742
+- [Longacre Theatre](https://whichseating.com/venues/longacre-theatre/) (The Shubert Organization): Listed capacity 1,077
 - [Lucas Oil Stadium](https://whichseating.com/venues/lucas-oil-stadium/) (Indianapolis Colts): Listed capacity 67,000
 - [Lumen Field](https://whichseating.com/venues/lumen-field/) (Seattle Seahawks): Listed capacity 69,000
+- [Lyceum Theatre](https://whichseating.com/venues/lyceum-theatre/) (The Shubert Organization): Listed capacity 922
 - [M&T Bank Stadium](https://whichseating.com/venues/m-and-t-bank-stadium/) (Baltimore Ravens): Listed capacity 71,008
 - [Madison Square Garden](https://whichseating.com/venues/madison-square-garden/) (New York Knicks and New York Rangers): Basketball capacity 19,812; Hockey capacity 18,006
+- [Majestic Theatre](https://whichseating.com/venues/majestic-theatre/) (The Shubert Organization): Listed capacity 1,681
 - [Memorial Stadium, Tom Osborne Field](https://whichseating.com/venues/memorial-stadium-tom-osborne-field/) (Nebraska): Listed capacity 85,458
 - [Mercedes-Benz Stadium](https://whichseating.com/venues/mercedes-benz-stadium/) (Atlanta Falcons): Listed capacity 71,000
 - [MetLife Stadium](https://whichseating.com/venues/metlife-stadium/) (New York Giants and New York Jets): Listed capacity 82,500
 - [Michigan Stadium](https://whichseating.com/venues/michigan-stadium/) (Michigan): Listed capacity 107,601
 - [Moda Center](https://whichseating.com/venues/moda-center/) (Portland Trail Blazers): Basketball capacity 19,411
 - [Mortgage Matchup Center](https://whichseating.com/venues/mortgage-matchup-center/) (Phoenix Suns): Basketball capacity 17,071
+- [Music Box Theatre](https://whichseating.com/venues/music-box-theatre/) (The Shubert Organization): Listed capacity 1,025
 - [Nationals Park](https://whichseating.com/venues/nationals-park/) (Washington Nationals): Listed capacity 41,373
 - [Nationwide Arena](https://whichseating.com/venues/nationwide-arena/) (Columbus Blue Jackets): Hockey capacity 18,144
 - [Neyland Stadium](https://whichseating.com/venues/neyland-stadium/) (Tennessee): Listed capacity 101,915
@@ -114,13 +129,16 @@ Independent. Not affiliated with any team, league, or venue.
 - [SAP Center](https://whichseating.com/venues/sap-center/) (San Jose Sharks): Hockey capacity 17,435
 - [Saban Field at Bryant-Denny Stadium](https://whichseating.com/venues/saban-field-at-bryant-denny-stadium/) (Alabama): Listed capacity 100,077
 - [Sanford Stadium](https://whichseating.com/venues/sanford-stadium/) (Georgia): Listed capacity 93,033
+- [Shubert Theatre](https://whichseating.com/venues/shubert-theatre/) (The Shubert Organization): Listed capacity 1,502
 - [Smoothie King Center](https://whichseating.com/venues/smoothie-king-center/) (New Orleans Pelicans): Basketball capacity 16,867
 - [SoFi Stadium](https://whichseating.com/venues/sofi-stadium/) (Los Angeles Rams and Los Angeles Chargers): Listed capacity 70,000
 - [Soldier Field](https://whichseating.com/venues/soldier-field/) (Chicago Bears): Listed capacity 62,500
 - [Spectrum Center](https://whichseating.com/venues/spectrum-center/) (Charlotte Hornets): Basketball capacity 19,077
 - [State Farm Arena](https://whichseating.com/venues/state-farm-arena/) (Atlanta Hawks): Basketball capacity 17,044
 - [State Farm Stadium](https://whichseating.com/venues/state-farm-stadium/) (Arizona Cardinals): Listed capacity 63,400
+- [Stephen Sondheim Theatre](https://whichseating.com/venues/stephen-sondheim-theatre/) (Roundabout Theatre Company): Listed capacity 1,018
 - [Steve Spurrier-Florida Field at Ben Hill Griffin Stadium](https://whichseating.com/venues/steve-spurrier-florida-field-at-ben-hill-griffin-stadium/) (Florida): Listed capacity 88,548
+- [Studio 54](https://whichseating.com/venues/studio-54/) (Roundabout Theatre Company): Listed capacity 1,006
 - [Sutter Health Park](https://whichseating.com/venues/sutter-health-park/) (Athletics): Listed capacity 13,416
 - [T-Mobile Arena](https://whichseating.com/venues/t-mobile-arena/) (Vegas Golden Knights): Hockey capacity 17,367
 - [T-Mobile Park](https://whichseating.com/venues/t-mobile-park/) (Seattle Mariners): Listed capacity 47,929
@@ -128,12 +146,14 @@ Independent. Not affiliated with any team, league, or venue.
 - [Target Center](https://whichseating.com/venues/target-center/) (Minnesota Timberwolves): Basketball capacity 18,024
 - [Target Field](https://whichseating.com/venues/target-field/) (Minnesota Twins): Listed capacity 38,544
 - [Tiger Stadium](https://whichseating.com/venues/tiger-stadium/) (LSU): Listed capacity 102,321
+- [Todd Haimes Theatre](https://whichseating.com/venues/todd-haimes-theatre/) (Roundabout Theatre Company): Listed capacity 740
 - [Toyota Center](https://whichseating.com/venues/toyota-center/) (Houston Rockets): Basketball capacity 18,055
 - [Tropicana Field](https://whichseating.com/venues/tropicana-field/) (Tampa Bay Rays): Listed capacity 25,000
 - [Truist Park](https://whichseating.com/venues/truist-park/) (Atlanta Braves): Listed capacity 41,084
 - [U.S. Bank Stadium](https://whichseating.com/venues/us-bank-stadium/) (Minnesota Vikings): Listed capacity 66,655
 - [UBS Arena](https://whichseating.com/venues/ubs-arena/) (New York Islanders): Hockey capacity 17,255
 - [United Center](https://whichseating.com/venues/united-center/) (Chicago Bulls and Chicago Blackhawks): Basketball capacity 20,917; Hockey capacity 19,717
+- [Winter Garden Theatre](https://whichseating.com/venues/winter-garden-theatre/) (The Shubert Organization): Listed capacity 1,600
 - [Wrigley Field](https://whichseating.com/venues/wrigley-field/) (Chicago Cubs): Listed capacity 41,649
 - [Xfinity Mobile Arena](https://whichseating.com/venues/xfinity-mobile-arena/) (Philadelphia 76ers and Philadelphia Flyers): Basketball capacity 20,007; Hockey capacity 19,538
 - [Yankee Stadium](https://whichseating.com/venues/yankee-stadium/) (New York Yankees): Listed capacity 46,537
