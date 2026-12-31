@@ -152,3 +152,9 @@ Independent. Not affiliated with any team, league, or venue.
 - [Which way the field runs and why it matters for sun](https://whichseating.com/guides/which-way-the-field-runs-and-sun/)
 - [Student sections and visiting fans at college football stadiums](https://whichseating.com/guides/student-sections-and-visiting-fans/)
 - [Closed upper decks and tarps](https://whichseating.com/guides/closed-upper-decks-and-tarps/)
+
+## Updated 31 Dec 2026
+- https://whichseating.com/leagues/nhl/ — NHL hockey seating by sightline (bench side, penalty box side, ends, upper bowl)
+- https://whichseating.com/guides/arrowhead-stadium-accessible-seating/ — GEHA Field / Arrowhead accessible seating
+- https://whichseating.com/leagues/college-football/ — Find sideline seats for college football games
+- https://whichseating.com/venues/chase-center/ — Best seats at Chase Center by club and portal
