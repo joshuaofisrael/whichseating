@@ -48,3 +48,9 @@ python3 _build/legal_gate.py check
 ```
 
 Preview pages stay `noindex, follow`, with no beacon and no GA4 loader.
+
+## Covered 31 Dec 2026 (SEO Step 2)
+- /leagues/nhl/
+- /guides/arrowhead-stadium-accessible-seating/
+- /leagues/college-football/
+- /venues/chase-center/
