@@ -583,7 +583,7 @@ def _emit_concert(guide, hero_photo, nr, cb):
          ("/venues/prudential-center/", "Prudential Center"),
          ("/venues/barclays-center/", "Barclays Center")],
     )
-    body = f'''{hero_photo("Arena lower bowl in daylight, empty seats facing a bare stage end, no logos and no readable signs", CONCERT_IMG)}
+    body = f'''{hero_photo("AI-generated arena concert view from a lower bowl, crowd and stage lights, no readable logos", CONCERT_IMG)}
 <p class="note">The photo is a generic lower bowl. It is not Madison Square Garden, Crypto.com Arena, or T-Mobile Arena, and it is not a seating chart. <a href="/image-policy/">Image policy</a>.</p>
 <p class="answer">Madison Square Garden, Crypto.com Arena, and T-Mobile Arena do not publish a ranking of floor, lower bowl, upper level, and a side seat. They publish different paperwork, and the paperwork does not use the same words. MSG groups the floor with the 100s and the 200s, then lists the 300s with the bridge and the 400s on their own, and it says the stage setup varies by event. Crypto.com Arena says a general admission floor ticket has no seat, and it stacks a 300 level above three suite levels. T-Mobile Arena prints a smaller capacity for an end stage concert than for a center stage concert, and it places loge boxes at the end of the lower bowl opposite the stage. Checked {V}.</p>
 <h2>End stage and center stage are not one chart with two nicknames</h2>

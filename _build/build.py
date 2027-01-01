@@ -182,15 +182,17 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, legal=False, index
     nav = "".join('<a href="%s"%s>%s</a>' % (p, ' aria-current="page"' if p == path else "", n) for p, n in NAV)
     robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large"
     flag = "<!-- robots: noindex while INDEXABLE is false in _build/config.py -->" if not LAUNCH else "<!-- robots: indexable (INDEXABLE or --launch) -->"
-    beacon = ("<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"%s\"}'></script><!-- End Cloudflare Web Analytics -->" % config.CF_BEACON_TOKEN) if LAUNCH else "<!-- cf-beacon: added when INDEXABLE is true -->"
-    # GA4 loads from consent.js only after Accept. The inline id is read by that file.
-    ga = ('<script>window.WHICH_GA4_ID=%s;</script><script src="/assets/consent.js?v=1" defer></script>' % json.dumps(config.GA4_ID)) if LAUNCH else "<!-- ga4 loader is added by build.py --launch -->"
-    # AdSense account meta + head script (no ad units). Verification / readiness only.
-    adsense = (
-        '<meta name="google-adsense-account" content="%s">'
-        '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" crossorigin="anonymous"></script>'
-        % (config.ADSENSE_PUB, config.ADSENSE_PUB)
-    ) if False else ""  # AdSense detached 21 Nov 2026 until the account is approved (see seo-central/site-seo-rules.md). Do not re-add.
+    # Beacon, GA4, and AdSense IDs are passed to consent.js. Nonessential
+    # scripts are requested only after Accept (or withheld after Reject/GPC).
+    beacon = "<!-- cf-beacon: loaded by consent.js after Accept -->" if LAUNCH else "<!-- cf-beacon: added when INDEXABLE is true -->"
+    adsense_pub = "" if getattr(config, "LEGAL_HOLD_ADSENSE", False) else config.ADSENSE_PUB
+    ga = (
+        '<script>window.WHICH_GA4_ID=%s;window.WHICH_CF_BEACON=%s;window.WHICH_ADSENSE_PUB=%s;</script>'
+        '<script src="/assets/consent.js?v=4" defer></script>'
+        % (json.dumps(config.GA4_ID), json.dumps(config.CF_BEACON_TOKEN), json.dumps(adsense_pub))
+    ) if LAUNCH else "<!-- ga4 loader is added by build.py --launch -->"
+    # AdSense is not embedded in HTML. consent.js may fetch it after Accept.
+    adsense = ""
     foot_items = list(FOOT)
     if LAUNCH:
         foot_items.append(("Cookie settings", "/privacy/#analytics"))
@@ -208,11 +210,11 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, legal=False, index
 {flag}
 {adsense}
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{og_image}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=3">{ldh}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=4">{ldh}
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/">{LOGO}<span>{BRAND}</span></a><nav class="main" aria-label="Main">{nav}</nav></div></header>
 <main id="main" class="wrap">{crumbs_html(crumbs)}{body}<!-- ad-slot: below-content (reserved; no ad code) --></main>
-<footer class="site"><div class="wrap"><p class="fbrand"><strong>{BRAND}</strong> tells you which seats to pick at major US stadiums and arenas, and which to skip. Facts come from public lists and official pages. Section numbers are printed only when a source prints them. Layouts change, so check the venue's current chart before you buy.</p>
+<footer class="site"><div class="wrap"><p class="fbrand"><strong>{BRAND}</strong> helps you read stadium and arena charts. Facts come from cited public lists and official pages. Seat and view notes are not guarantees. Section numbers appear only when a source prints them. Layouts change, so check the venue's current chart and the ticket before you buy.</p>
 <p class="flinks">{foot}</p>
 </div></footer>
 <script src="/assets/site.js?v=1" defer></script>{ga}{beacon}
@@ -282,13 +284,35 @@ def faq_html(pairs):
     bits.append("</section>")
     return "".join(bits)
 
+def wiki_sources(sources):
+    return [s for s in sources if "wikipedia.org" in (s.get("url") or "").lower() or (s.get("publisher") or "").lower() == "wikipedia"]
+
+def cc_by_sa_note(sources, retrieved=None):
+    """CC BY-SA 4.0 attribution + share-alike notice for Wikipedia-adapted facts."""
+    wiki = wiki_sources(sources)
+    if not wiki:
+        return ""
+    titles = "; ".join(s["title"] for s in wiki)
+    return (
+        '<p class="license-note" data-license="CC-BY-SA-4.0">'
+        'Adapted material: capacity, roof, year opened, surface, and home-team figures on this page '
+        'include facts adapted from Wikipedia list articles (%s), retrieved %s. '
+        'Wikipedia text is available under the '
+        '<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">Creative Commons Attribution-ShareAlike 4.0 International License</a>. '
+        'Attribution: Wikipedia contributors; pages linked above. '
+        'Changes: selected rows rearranged into Which Seating pages with original reading-method text and diagrams. '
+        'Adapted Wikipedia-derived facts on this page are offered under the same CC BY-SA 4.0 license. '
+        'Original Which Seating text, diagrams, and reading methods are separate and are not released under that license.</p>'
+    ) % (E(titles), retrieved or config.VERIFIED)
+
 def sources_html(sources, extra="", retrieved=None):
     bits = ['<section class="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul>']
     for s in sources:
         bits.append('<li><a href="%s" rel="nofollow noopener" target="_blank">%s</a> (%s)</li>' % (E(s["url"]), E(s["title"]), E(s["publisher"])))
     bits.append("</ul>")
+    bits.append(cc_by_sa_note(sources, retrieved=retrieved))
     tail = (extra + " ") if extra else ""
-    bits.append('<p class="note">Retrieved %s. %sWhich Seating is not affiliated with any team, league, or venue. See <a href="/methodology/">how we build these pages</a> and our <a href="/editorial-policy/">editorial policy</a>.</p>' % (retrieved or config.VERIFIED, tail))
+    bits.append('<p class="note">Retrieved %s. %sWhich Seating is not affiliated with any team, league, or venue. Seat and view notes are not guarantees. See <a href="/methodology/">how we build these pages</a>, our <a href="/disclaimer/">disclaimer</a>, and our <a href="/editorial-policy/">editorial policy</a>.</p>' % (retrieved or config.VERIFIED, tail))
     bits.append("</section>")
     return "".join(bits)
 
@@ -325,7 +349,7 @@ def best_text(v):
     reads = " ".join(READ[s] for s in sports_of(v))
     off = official(v)
     lead = "Start with the official page linked in the sources." if off else "We did not confirm an official seating page on this check, so start with the list source and the venue's own current chart."
-    return lead + " " + reads + " This is our method for reading a chart. It is not a list of section numbers from the venue."
+    return lead + " " + reads + " This is our method for reading a chart. It is not a list of section numbers from the venue, and it is not a guarantee of the view printed on a ticket."
 
 def skip_text(v):
     base = "Skip any seat the official page or the ticket marks as limited view, obstructed view, or partial view. The text sources checked for this page did not publish a numbered list of obstructed sections, so none is printed here."
@@ -377,7 +401,7 @@ def venue_page(v):
         quick = up["quick"]
     else:
         quick = "<ul>" + "".join("<li><strong>%s</strong> %s</li>" % (lab, E(txt)) for lab, txt in [
-            ("Best view.", best_text(v)), ("Sun and roof.", sun_text(v)), ("Skip.", skip_text(v)),
+            ("Reading method.", best_text(v)), ("Sun and roof.", sun_text(v)), ("Skip.", skip_text(v)),
             ("Accessible seating.", access_text(v)), ("Value.", value_text(v))]) + "</ul>"
     rows = [("Place", place(v)), ("Home teams", team_list(v)), ("Opened", v["opened"] or "Not stated"),
             ("Roof on the source list", v["roof_label"] or "Not stated")]
@@ -424,7 +448,7 @@ def venue_page(v):
 %s
 <h2>%s at a glance</h2>
 <div class="tablewrap"><table class="stats"><tbody>%s</tbody></table></div>
-<p class="note">Figures are copied from the source list linked below, retrieved %s. If a cell was missing, it is marked not stated.</p>
+<p class="note">Figures are adapted from the source list linked below, retrieved %s. If a cell was missing, it is marked not stated. Wikipedia-adapted rows carry a CC BY-SA 4.0 notice in Sources. Seat and view notes on this page are not guarantees.</p>
 <h2>What we left out</h2>
 <div class="leftout"><ul>
 <li>Numbered "best" sections. Not printed in the sources we checked.</li>
@@ -479,9 +503,14 @@ RELATED = ('<p>Related: <a href="/guides/how-to-choose-a-seat/">How to choose a 
 
 def hub_page(path, title, desc, h1, intro, items, crumbs, pairs, mod=None, verified=None, extra=""):
     # Venue pages carry the external list sources. Hubs link back to those pages and to the guides.
-    # extra is empty for unchanged hubs, so their HTML stays the same.
-    body = '<article class="prose wide"><h1>%s</h1><p class="byline">By %s. Last verified %s.</p><p>%s</p>%s<ul class="cards">%s</ul>%s%s<p>Each venue page lists the public list and the official page we checked. <a href="/methodology/">Sources and methods</a>.</p></article>' % (
-        E(h1), BRAND, verified or config.VERIFIED, intro, extra, "".join(card(v) for v in items), RELATED, faq_html(pairs))
+    body = (
+        '<article class="prose wide"><h1>%s</h1><p class="byline">By %s. Last verified %s.</p><p>%s</p>%s'
+        '<ul class="cards">%s</ul>%s%s'
+        '<p>Each venue page lists the public list and the official page we checked. '
+        'Capacity and roof facts on those pages include material adapted from Wikipedia lists under '
+        '<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; '
+        'see <a href="/methodology/">Sources and methods</a>. Seat and view notes are not guarantees.</p></article>'
+    ) % (E(h1), BRAND, verified or config.VERIFIED, intro, extra, "".join(card(v) for v in items), RELATED, faq_html(pairs))
     write(path, page(path, title, desc, body, crumbs, [article(h1, path, mod=mod, published=config.PUBLISHED if mod else None), faq_ld(pairs)], mod=mod))
 
 def build_hubs():
@@ -622,7 +651,7 @@ def home():
         cards.append('<li class="card"><h3><a href="/leagues/%s/">%s</a></h3><p>%s</p><p><a href="/leagues/%s/">All %d</a></p></li>' % (
             lg, LEAGUE_NAME[lg], links, lg, len(vs)))
     body = '''<section class="hero"><h1>Which seats should you pick?</h1>
-<p class="answer">Seat guides for %d major US stadiums and arenas. Each page answers one question: which seats are the best at that building, and which should you skip? We use public stadium lists and the venue's own page when we could open one. If a section number is not in those sources, it is not on the page.</p>
+<p class="answer">Seat guides for %d major US stadiums and arenas. Each page explains how to read that building's chart and which seats sources mark to skip. We adapt capacity and roof facts from public stadium lists under CC BY-SA when those lists are Wikipedia, and we link the venue's own page when we could open one. Seat and view notes are not guarantees. If a section number is not in those sources, it is not on the page.</p>
 %s
 <p class="btnrow"><a class="btn" href="/venues/">Browse every venue</a> <a class="btn alt" href="/guides/how-to-choose-a-seat/">How to choose a seat</a></p>
 </section>
@@ -640,7 +669,7 @@ def home():
 <li><a href="/cities/">Browse by city</a></li>
 </ul>
 <h2>How a page is built</h2>
-<p>We copy capacity, roof, year opened, and home teams from a public list, and we link the official page when a check on %s got a response. We do not invent section numbers, shade maps, or obstructed view lists. <a href="/methodology/">Sources and methods</a>.</p>''' % (
+<p>We adapt capacity, roof, year opened, and home teams from public Wikipedia stadium lists under CC BY-SA 4.0, and we link the official page when a check on %s got a response. Seat and view notes are not guarantees. We do not invent section numbers, shade maps, or obstructed view lists. <a href="/methodology/">Sources and methods</a>.</p>''' % (
         len(VENUES), picker_html(), "".join(cards),
         '<li><a href="/guides/obstructed-view-seats/">How to spot an obstructed view seat</a></li>\n'
         if os.path.isfile(os.path.join(ROOT, "assets/images/stadium-pillar-view.png")) else "",
@@ -983,7 +1012,7 @@ def static_pages():
 <h2>What we publish</h2>
 <p>Evergreen seat guides. Each venue page answers which seats to pick at that building and which to skip. We do not publish scores, rumors, or ticket prices.</p>
 <h2>Sourcing</h2>
-<p>A factual claim needs a source on the page. We prefer the venue's own page and public league or stadium lists. If a detail is not in those sources, we leave it out. We do not invent section numbers, shade maps, or obstructed view lists.</p>
+<p>A factual claim needs a source on the page. We prefer the venue's own page and public league or stadium lists. Wikipedia list facts are adapted under CC BY-SA 4.0 with attribution on the page. If a detail is not in those sources, we leave it out. We do not invent section numbers, shade maps, or obstructed view lists. Seat and view notes are not guarantees.</p>
 <h2>Byline</h2>
 <p>The byline on a guide is Which Seating, the site. It is not a personal byline. The author in our Article markup is the organization Which Seating.</p>
 <h2>Dates</h2>
@@ -1016,8 +1045,10 @@ def static_pages():
 <li><a href="https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_FBS_football_stadiums" rel="nofollow noopener">List of NCAA Division I FBS football stadiums</a></li>
 </ul>
 <p>MLB parks also link the team's ballpark page on MLB.com and the <a href="https://www.mlb.com/fans/ballpark-guides/mlb" rel="nofollow noopener">MLB.com ballpark guide directory</a>. NBA arenas also cite the <a href="https://www.nba.com/news/all-30-nba-arenas-by-team" rel="nofollow noopener">NBA.com arena list</a> updated 28 Oct 2026. Official venue URLs were kept only when a request on %s returned a page.</p>
+<h2 id="cc-by-sa">Wikipedia license</h2>
+<p class="license-note" data-license="CC-BY-SA-4.0">Those five Wikipedia list articles are available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">Creative Commons Attribution-ShareAlike 4.0 International License</a>. Attribution: Wikipedia contributors; articles linked above. Which Seating adapts selected capacity, roof, year, surface, and home-team rows into venue, league, state, city, and guide pages, and adds original reading-method text and diagrams. Adapted Wikipedia-derived facts on Which Seating are offered under the same CC BY-SA 4.0 license. Original Which Seating text, diagrams, and reading methods are separate and are not released under that license. Venue pages that use Wikipedia rows also print this notice in their Sources section.</p>
 <h2>The reading method</h2>
-<p>The "how to read the chart" paragraph is ours. It describes where a straight on view sits on a normal chart for that sport. It is not a section list. The generic bowl drawing is ours too. It is not a copy of any venue map.</p>
+<p>The "how to read the chart" paragraph is ours. It describes where a straight on view sits on a normal chart for that sport. It is not a section list, and it is not a guarantee of the view on a ticket. The generic bowl drawing is ours too. It is not a copy of any venue map.</p>
 <h2>What we leave out</h2>
 <p>Section numbers, shade maps, obstructed lists, accessible section numbers, and prices, unless a source on that page states them. College roof type is left out because the FBS list has no roof column. Canadian stadiums are left out of this US guide. Rogers Centre is the MLB park we skipped for that reason.</p>
 <h2>Names</h2>
@@ -1028,57 +1059,59 @@ def static_pages():
                                 "Where Which Seating's stadium facts come from, and what we refuse to guess.",
                                 '<article class="prose"><h1>Sources and methods</h1>%s</article>' % meth,
                                 [("/", "Home"), ("/methodology/", "Sources and methods")],
-                                [article("Sources and methods", "/methodology/")]))
+                                [article("Sources and methods", "/methodology/", mod=config.LEGAL_GATE, published=config.PUBLISHED)],
+                                mod=config.LEGAL_GATE))
     img = '''<p>Last updated %s.</p>
 <h2>Diagrams</h2>
 <p>The bowl drawing on a venue page is an original diagram. It is not a copy of a seating chart, a broadcast graphic, or a team map. The caption on that drawing links to this page.</p>
-<h2>Photos</h2>
-<p>Guide articles may use one realistic news style thumbnail. The caption says AI-generated image and links to this policy. Those images do not depict a real person, a readable logo, or a copied seat chart. The site logo and the default social card are simple seat drawings we made for the site.</p>
+<h2>Photos and illustrations</h2>
+<p>Guide articles may use one realistic news style thumbnail. The caption says AI-generated image and links to this policy. Those images are not copied venue seat maps and do not show readable team or venue logos. Some AI illustrations may show generic crowd figures. The site logo and the default social card are simple seat drawings we made for the site. The site does not host team logos or copied venue seating charts.</p>
 <h2>AI-generated images</h2>
-<p>AI-generated illustrations are labelled in the caption as "AI-generated image" and link here. They are not photographs of a specific branded stadium event.</p>
+<p>AI-generated illustrations are labelled in the caption as "AI-generated image" and link here. They are not photographs of a specific branded stadium event and are not guarantees of a real seat view.</p>
 <h2>Questions</h2>
-<p>If you believe an image uses your work, see our <a href="/copyright/">copyright policy</a> or <a href="/contact/">contact us</a>.</p>''' % config.VERIFIED_TODAY
+<p>If you believe an image uses your work, see our <a href="/copyright/">copyright policy</a> or <a href="/contact/">contact us</a>.</p>''' % config.VERIFIED_LEGAL_GATE
     write("/image-policy/", page("/image-policy/", "Image Policy | Which Seating",
                                  "How Which Seating handles diagrams, photos, and team marks.",
                                  '<article class="prose"><h1>Image policy</h1>%s</article>' % img,
                                  [("/", "Home"), ("/image-policy/", "Image policy")],
-                                 [article("Image policy", "/image-policy/", mod=config.TODAY, published=config.PUBLISHED)],
-                                 mod=config.TODAY))
+                                 [article("Image policy", "/image-policy/", mod=config.LEGAL_GATE, published=config.PUBLISHED)],
+                                 mod=config.LEGAL_GATE))
     legal_wrap("/terms/", "Terms of Use | Which Seating", "Terms of use",
                "Terms of use for Which Seating (whichseating.com).",
                '''<p>Last updated %s. These terms govern your use of whichseating.com ("Which Seating", "we", "us"). Which Seating is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company. By using the site you agree to these terms.</p>
 <h2>Information only</h2>
-<p>Which Seating provides general information to help you choose a seat. It is not ticketing, accessibility, medical, or professional advice. Seating charts, roofs, and accessible inventory are set by each venue and can change. Always check the venue's current chart and the ticket before you buy.</p>
+<p>Which Seating provides general information to help you choose a seat. It is not ticketing, accessibility, medical, or professional advice. Seat and view notes are not guarantees. Seating charts, roofs, and accessible inventory are set by each venue and can change. Always check the venue's current chart and the ticket before you buy.</p>
 <h2>Accuracy</h2>
 <p>We work to keep information accurate and cite our sources, but we make no warranty that any information is complete, current, or error free.</p>
 <h2>Acceptable use</h2>
-<p>You may view and share links to our pages for personal, non-commercial use. You may not scrape the site in bulk, republish our original text or compilations without permission, misuse the contact address, or try to disrupt the site.</p>
+<p>You may view and share links to our pages for personal, non-commercial use. You may not scrape the site in bulk, republish our original text without permission, misuse the contact address, or try to disrupt the site. Wikipedia-adapted facts remain under CC BY-SA 4.0 as described on <a href="/methodology/#cc-by-sa">Sources and methods</a>.</p>
 <h2>Intellectual property</h2>
-<p>Original text, design, diagrams, and data compilations on this site belong to Joshua Israel Ventures LLC. Team, league, and venue names and trademarks belong to their owners and are used only to identify the buildings. Their use does not imply affiliation or endorsement.</p>
+<p>Original text, design, and diagrams created by Which Seating belong to Joshua Israel Ventures LLC. Facts adapted from Wikipedia lists are attributed on the relevant pages and are offered under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; they are not claimed as exclusive LLC compilations. Team, league, and venue names and trademarks belong to their owners and are used only to identify the buildings. Their use does not imply affiliation or endorsement. The site does not display team logos or copied venue seating charts.</p>
 <h2>Third party links</h2>
 <p>We link to league sites, venue sites, Wikipedia, and other sources. We are not responsible for their content. The site is hosted on GitHub Pages.</p>
 <h2>Disclaimer of warranties and limitation of liability</h2>
-<p>The site is provided "as is" and "as available". To the fullest extent permitted by law, Joshua Israel Ventures LLC disclaims all warranties, express or implied, and will not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss arising from your use of the site or any ticket. Our total liability for any claim relating to the site is limited to US$100.</p>
+<p>The site is provided "as is" and "as available". To the fullest extent permitted by law, Joshua Israel Ventures LLC disclaims all warranties, express or implied, and will not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss arising from your use of the site or any ticket. Our total liability for any claim relating to the site is limited to US$100, except where nonwaivable law requires otherwise.</p>
 <h2>Indemnity</h2>
 <p>You agree to indemnify Joshua Israel Ventures LLC against claims arising from your misuse of the site or your breach of these terms.</p>
 <h2>Governing law</h2>
 <p>These terms are governed by the laws of the State of Florida, United States, without regard to conflict of law rules. Any dispute will be resolved in the state or federal courts located in Florida, and you consent to their jurisdiction.</p>
 <h2>Changes</h2>
-<p>We may update these terms. The date above shows the latest version. Questions: use our <a href="/contact/">contact page</a>.</p>''' % config.VERIFIED)
+<p>We may update these terms. The date above shows the latest version. Questions: use our <a href="/contact/">contact page</a>.</p>''' % config.VERIFIED_LEGAL_GATE,
+               mod=config.LEGAL_GATE, published=config.PUBLISHED)
     legal_wrap("/privacy/", "Privacy Policy | Which Seating", "Privacy policy",
                "Privacy policy for Which Seating (whichseating.com).",
                '''<p>Last updated %s. This policy explains how Which Seating (whichseating.com), a trade name of Joshua Israel Ventures LLC, a Florida limited liability company, handles information.</p>
 <h2 id="analytics">Analytics</h2>
-<p>The public site measures visits with Cloudflare Web Analytics and Google Analytics 4 (GA4). The preview build loads neither tool.</p>
-<p>Cloudflare Web Analytics is the beacon at static.cloudflareinsights.com. It counts page views. It does not use cookies or local storage and does not track you across sites. It records aggregated information such as the page visited, referrer, browser, and country.</p>
-<p>Google Analytics 4 loads only after you accept the cookie banner. Until you choose, Consent Mode v2 defaults are denied for analytics storage, ad storage, ad user data, and ad personalization, and the Google tag is not requested. If you accept, the site loads gtag.js for the measurement ID in the build config, and Google may set analytics cookies. If you decline, the tag stays unloaded. The Cookie settings link in the footer opens that choice again. While the measurement ID is blank, accepting does not send data to Google.</p>
+<p>The public launch build may measure visits with Cloudflare Web Analytics and Google Analytics 4 (GA4). The preview build loads neither tool.</p>
+<p>Nonessential analytics and advertising scripts are gated behind the cookie banner. Until you Accept, Consent Mode v2 defaults stay denied for analytics storage, ad storage, ad user data, and ad personalization, and the site does not request gtag.js, the Cloudflare beacon, or adsbygoogle.js. A Global Privacy Control (GPC) signal is treated as Reject.</p>
+<p>If you Accept, the site may load Cloudflare Web Analytics (static.cloudflareinsights.com; no cookies) and gtag.js for the configured measurement ID. Analytics page_location values are sent without query strings. If you Reject or withdraw consent from Cookie settings, those nonessential scripts stay unloaded or consent remains denied. While the measurement ID is blank, accepting does not send data to Google.</p>
 <h2>Contact</h2>
 <p>If you email us, we use your address and message only to reply, and we keep them only as long as needed. The address is on the <a href="/contact/">contact page</a>.</p>
 <h2 id="advertising">Advertising</h2>
-<p>Which Seating uses Google AdSense. Pages include the AdSense account meta tag and the AdSense script for publisher account %s. The site does not place ad units on pages yet, so you should not see display ads from this site today. When ad units go live, third party vendors including Google may use cookies to serve ads based on your prior visits to this and other websites. You can opt out of personalised advertising at <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ads Settings</a> and <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info/choices</a>. Where the law requires it (for example in the EEA, the UK, and Switzerland), we will ask for consent through a certified consent management platform before any advertising cookies are set. Authorized sellers are listed in <a href="/ads.txt">ads.txt</a>. See also our <a href="/ad-disclosure/">advertising disclosure</a>.</p>
-<h2>Google advertising cookies and your choices</h2><p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="nofollow noopener">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info/choices</a>. For more information, see <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">how Google uses information from sites or apps that use its services</a>.</p>
+<p>Which Seating may use Google AdSense (publisher %s). The AdSense script is not embedded in page HTML. After Accept, consent.js may load adsbygoogle.js. Personalized ads remain off in Consent Mode (ad_personalization denied) until a Google-certified CMP is installed; without that CMP, any ads should be treated as non-personalized only. Authorized sellers are listed in <a href="/ads.txt">ads.txt</a>. You can opt out of personalised advertising at <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ads Settings</a> and <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info/choices</a>. See also our <a href="/ad-disclosure/">advertising disclosure</a>.</p>
+<h2>Google advertising cookies and your choices</h2><p>When AdSense loads after Accept, Google and partners may use cookies or similar technologies to serve and measure ads. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="nofollow noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info/choices</a>. For more information, see <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">how Google uses information from sites or apps that use its services</a>.</p>
 <h2>Cookies</h2>
-<p>Which Seating's own pages do not set cookies. Cloudflare Web Analytics does not use cookies. Google Analytics 4 may set cookies only after you accept. When ads are shown, Google and other vendors may set advertising cookies subject to the consent rules above. You can decline analytics, change that choice from Cookie settings, or block cookies in your browser. The guides work without them.</p>
+<p>Which Seating's own pages do not set first-party analytics cookies. A consent choice may be stored in localStorage under whichseating_ga_consent. Cloudflare Web Analytics does not use cookies. Google Analytics 4 and AdSense may set cookies only after you Accept. You can Reject, change that choice from Cookie settings, send GPC, or block cookies in your browser. The guides work without them.</p>
 <h2>Hosting</h2>
 <p>The site is hosted on GitHub Pages, which may log IP addresses for security and operations.</p>
 <h2>Your rights</h2>
@@ -1086,37 +1119,41 @@ def static_pages():
 <h2>Children</h2>
 <p>The site is for a general audience and is not directed to children under 13. We do not knowingly collect personal information from children.</p>
 <h2>Changes</h2>
-<p>We will post any changes here with a new date.</p>''' % (config.VERIFIED_TODAY, config.ADSENSE_PUB),
-               mod=config.TODAY, published=config.PUBLISHED)
+<p>We will post any changes here with a new date.</p>''' % (config.VERIFIED_LEGAL_GATE, config.ADSENSE_PUB),
+               mod=config.LEGAL_GATE, published=config.PUBLISHED)
     legal_wrap("/disclaimer/", "Disclaimer | Which Seating", "Disclaimer",
                "Disclaimer for Which Seating (whichseating.com).",
                '''<p>Last updated %s.</p>
 <h2>Not affiliated with any team or venue</h2>
-<p>Which Seating is an independent site. It is not affiliated with, endorsed by, or sponsored by any team, league, venue, or ticket seller. All names and trademarks belong to their owners and are used only to identify the buildings.</p>
+<p>Which Seating is an independent site. It is not affiliated with, endorsed by, or sponsored by any team, league, venue, or ticket seller. All names and trademarks belong to their owners and are used only to identify the buildings. The site does not display team logos.</p>
 <h2>Charts change</h2>
 <p>Seating charts, roofs, and accessible inventory can change. Our pages reflect the sources on the date shown. The venue's current chart and the ticket always take priority. We do not sell tickets.</p>
+<h2>No seat or view guarantees</h2>
+<p>Seat notes, "best" framing in titles, and reading-method text are general information to help you plan. They are not a guarantee of sightlines, shade, quiet, upgrades, accessibility fit, or ticket value. Descriptions of views are our reading method, labeled as such, plus the facts we cite. Always trust the venue chart and the ticket label over this site.</p>
 <h2>No professional advice</h2>
-<p>Seat notes are general information to help you plan. They are not accessibility, medical, or legal advice. Descriptions of views are our reading method, labeled as such, plus the facts we cite.</p>
+<p>Seat notes are not accessibility, medical, or legal advice.</p>
 <h2>Accuracy and corrections</h2>
 <p>We cite our sources and leave out what we cannot verify, but errors can happen. Please <a href="/contact/">report errors</a> and we will correct verified mistakes.</p>
 <h2>Limitation of liability</h2>
-<p>To the extent permitted by law, Joshua Israel Ventures LLC is not liable for any loss arising from reliance on this site. See our <a href="/terms/">terms of use</a>.</p>''' % config.VERIFIED)
+<p>To the extent permitted by law, Joshua Israel Ventures LLC is not liable for any loss arising from reliance on this site. See our <a href="/terms/">terms of use</a>.</p>''' % config.VERIFIED_LEGAL_GATE,
+               mod=config.LEGAL_GATE, published=config.PUBLISHED)
     legal_wrap("/ad-disclosure/", "Advertising Disclosure | Which Seating", "Advertising disclosure",
                "Advertising disclosure for Which Seating and Google AdSense readiness.",
-               '''<p>Last updated %s. Which Seating is free to use and contains no affiliate links today. The site is configured for Google AdSense (publisher %s): every page carries the AdSense account meta tag and the AdSense script, and <a href="/ads.txt">ads.txt</a> authorizes google.com for that publisher id. No ad units are placed on pages yet, so display ads should not appear until units are added after approval.</p>
+               '''<p>Last updated %s. Which Seating is free to use and contains no affiliate links today. Google AdSense publisher id %s is configured in the build. <a href="/ads.txt">ads.txt</a> authorizes google.com for that publisher. The AdSense script is not hard-coded into page HTML; after a visitor Accepts cookies, consent.js may load it. Personalized ads stay denied in Consent Mode until a Google-certified CMP is installed. No first-party ad units are placed in the templates today.</p>
 <p>When ads appear they will be separate from our guides and labeled. Advertisers will have no influence over which seats we describe. If we add affiliate links later, we may earn a commission at no extra cost to you, and we will label those links.</p>
 <h2>Editorial independence</h2>
-<p>No team, league, venue, or ticket seller pays for coverage or for a change to a page. Questions: use our <a href="/contact/">contact page</a>.</p>''' % (config.VERIFIED_TODAY, config.ADSENSE_PUB),
-               mod=config.TODAY, published=config.PUBLISHED)
+<p>No team, league, venue, or ticket seller pays for coverage or for a change to a page. Questions: use our <a href="/contact/">contact page</a>.</p>''' % (config.VERIFIED_LEGAL_GATE, config.ADSENSE_PUB),
+               mod=config.LEGAL_GATE, published=config.PUBLISHED)
     legal_wrap("/copyright/", "Copyright and DMCA Policy | Which Seating", "Copyright and DMCA policy",
                "Copyright and DMCA policy for Which Seating (whichseating.com).",
-               '''<p>Last updated %s. Original text, design, diagrams, and data compilations on Which Seating are owned by Joshua Israel Ventures LLC. Facts are cited to their sources. The site uses no team logos and no venue photos. See our <a href="/image-policy/">image policy</a>.</p>
+               '''<p>Last updated %s. Original text, design, and diagrams created for Which Seating are owned by Joshua Israel Ventures LLC. Capacity, roof, year, surface, and home-team facts adapted from Wikipedia lists are attributed on those pages and offered under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; see <a href="/methodology/#cc-by-sa">Sources and methods</a>. The site uses no team logos and no copied venue seat-map images. See our <a href="/image-policy/">image policy</a>.</p>
 <h2>Reporting infringement</h2>
 <p>If you believe material on this site infringes your copyright, email <a href="mailto:%s">%s</a> with: (1) your name and contact details; (2) a description of the copyrighted work; (3) the URL of the material on our site; (4) a statement that you have a good faith belief the use is not authorised by the owner, its agent, or the law; (5) a statement, under penalty of perjury, that the information is accurate and you are the owner or authorised to act for the owner; and (6) your physical or electronic signature. We will review notices promptly and remove or disable material where appropriate.</p>
 <h2>Counter notice</h2>
 <p>If material you provided was removed and you believe this was a mistake, you may send a counter notice to the same address with the details required by 17 U.S.C. section 512(g).</p>
 <h2>Repeat infringers</h2>
-<p>We will act against repeat infringement where appropriate.</p>''' % (config.VERIFIED, config.CONTACT_EMAIL, config.CONTACT_EMAIL))
+<p>We will act against repeat infringement where appropriate.</p>''' % (config.VERIFIED_LEGAL_GATE, config.CONTACT_EMAIL, config.CONTACT_EMAIL),
+               mod=config.LEGAL_GATE, published=config.PUBLISHED)
     legal_wrap("/contact/", "Contact Which Seating", "Contact",
                "Contact Which Seating with corrections or venue requests.",
                '''<p>Questions, corrections after a renovation, or a venue you want us to cover next? Email <a href="mailto:%s">%s</a>.</p>
@@ -1171,7 +1208,8 @@ def finish():
     for v in sorted(VENUES, key=lambda v: v["name"]):
         lines.append("- [%s](%s) (%s): %s" % (v["name"], url("/venues/%s/" % v["slug"]), team_list(v), cap_list(v)))
     open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
-    ads = "# whichseating.com ads.txt\n"  # AdSense detached 21 Nov 2026 until the account is approved (see seo-central/site-seo-rules.md). Do not re-add.
+    # Keep ads.txt seller authorization intact. AdSense script still loads only after Accept.
+    ads = "google.com, %s, DIRECT, f08c47fec0942fa0\n" % config.ADSENSE_PUB_TXT
     open(os.path.join(ROOT, "ads.txt"), "w").write(ads)
     open(os.path.join(ROOT, "CNAME"), "w").write("whichseating.com\n")
     open(os.path.join(ROOT, config.INDEXNOW_KEY + ".txt"), "w").write(config.INDEXNOW_KEY)

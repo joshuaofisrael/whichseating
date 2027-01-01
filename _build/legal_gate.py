@@ -59,7 +59,7 @@ def main(a):
     noq = "--no-queue" in a
     bad = n = 0
     for f in sorted(glob.glob(os.path.join(ROOT, "**/*.html"), recursive=True)):
-        if "/_build/" in f: continue
+        if "/_build/" in f or "/node_modules/" in f: continue
         rel = os.path.relpath(f, ROOT)
         raw = open(f, encoding="utf-8").read()
         text, R = scan(raw, rel)
