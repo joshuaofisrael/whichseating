@@ -26,6 +26,15 @@ VERIFIED_20 = "20 Nov 2026"
 RUN_21 = "2026-11-21"
 VERIFIED_21 = "21 Nov 2026"
 
+# Legal-gate remediation (branch legal-gate-2027-01). Use only on pages
+# whose legal copy or attribution notice changed in this sprint.
+LEGAL_GATE = "2027-01-01"
+VERIFIED_LEGAL_GATE = "1 Jan 2027"
+
+# Feature holds. Keep false unless a copied surface must be withheld.
+LEGAL_HOLD_WIKIPEDIA_LISTS = False  # Prefer CC BY-SA compliance over a full hold.
+LEGAL_HOLD_ADSENSE = False  # Script stays out of HTML; consent.js may load after Accept.
+
 SITE = "whichseating.com"
 BASE_URL = "https://whichseating.com/"
 BRAND = "Which Seating"

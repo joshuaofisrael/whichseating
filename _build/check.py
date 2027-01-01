@@ -2,9 +2,9 @@
 """Site QA. Usage: python3 _build/check.py [--launch]
 
 Preview (default): every page has noindex, no beacon, no GA4 loader.
-Launch: beacon and consent.js on every page, noindex only on 404.html.
-Launch fails if GA4_ID is empty, or if any page lacks the Cloudflare beacon
-or the GA4 loader (assets/consent.js).
+Launch: consent.js on every page with GA4/beacon/AdSense ids; noindex only on
+404.html and thin paths. Nonessential scripts must not be eager-loaded in HTML.
+Launch fails if GA4_ID is empty, or if any page lacks the consent loader ids.
 Also checks canonicals, one h1, JSON-LD, legal line, dashes, descriptions,
 titles under 60 characters, root-relative links, sitemap, robots, ads.txt,
 CNAME, IndexNow key, and unsourced section numbers.
@@ -31,7 +31,8 @@ def _thin_rel(rel):
     return r.strip("/") in _THIN
 
 
-files = [f for f in glob.glob(ROOT + "/**/*.html", recursive=True) if "/_build/" not in f]
+files = [f for f in glob.glob(ROOT + "/**/*.html", recursive=True)
+         if "/_build/" not in f and "/node_modules/" not in f]
 home = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
 LAUNCH = "noindex" not in home
 if "--launch" in sys.argv and not LAUNCH:
@@ -73,11 +74,13 @@ for f in files:
     elif len(html.unescape(dm.group(1))) > 155: fail("desc %d %s" % (len(html.unescape(dm.group(1))), rel))
     if LAUNCH:
         if rel != "404.html" and "noindex" in h and not _thin_rel(rel): fail("noindex " + rel)
-        if "static.cloudflareinsights.com/beacon.min.js" not in h: fail("nobeacon " + rel)
+        if "WHICH_CF_BEACON" not in h: fail("nobeacon-id " + rel)
         if 'src="/assets/consent.js' not in h: fail("noga4 " + rel)
         if 'id="cookie-settings"' not in h: fail("nocookie " + rel)
         if GA4_ID and GA4_ID not in h: fail("noga4id " + rel)
         if "googletagmanager.com/gtag/js" in h: fail("ga4-eager " + rel)
+        if "static.cloudflareinsights.com/beacon.min.js" in h: fail("beacon-eager " + rel)
+        if re.search(r'<script[^>]+adsbygoogle\.js', h): fail("adsense-eager " + rel)
     else:
         if "noindex" not in h: fail("preview-missing-noindex " + rel)
         if "beacon.min.js" in h: fail("preview-beacon " + rel)
@@ -171,17 +174,12 @@ for href in venue_hrefs:
     if "https://whichseating.com" + href not in llms: fail("llms missing " + href)
 ads = open(os.path.join(ROOT, "ads.txt"), encoding="utf-8").read()
 ads_pub = (getattr(config, "ADSENSE_PUB_TXT", "") or "").strip()
-if ads_pub and ads_pub in ads:  # AdSense detached 21 Nov 2026 until the account is approved (see seo-central/site-seo-rules.md). Do not re-add.
-    fail("ads.txt still has the AdSense line")
-if False:
-    adsense_pub = (getattr(config, "ADSENSE_PUB", "") or "").strip()
-    if not adsense_pub:
-        fail("empty ADSENSE_PUB")
-    # Spot check homepage for AdSense readiness (meta + script, no ad units required).
-    if 'name="google-adsense-account"' not in home: fail("adsense-meta")
-    if adsense_pub not in home: fail("adsense-pub")
-    if "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" not in home: fail("adsense-script")
-if 'google-adsense-account' in home or "adsbygoogle.js" in home: fail("adsense tag must stay off until approval")
+if not ads_pub:
+    fail("empty ADSENSE_PUB_TXT")
+elif ads_pub not in ads:
+    fail("ads.txt missing AdSense seller line")
+if 'name="google-adsense-account"' in home or re.search(r'<script[^>]+adsbygoogle\.js', home):
+    fail("adsense must stay out of HTML until consent.js Accept")
 cname = open(os.path.join(ROOT, "CNAME"), encoding="utf-8").read().strip()
 if cname != "whichseating.com": fail("CNAME " + cname)
 key = config.INDEXNOW_KEY
@@ -195,8 +193,20 @@ else:
     cj = open(cj_path, encoding="utf-8").read()
     if "https://www.googletagmanager.com/gtag/js?id=" not in cj: fail("consent-missing-gtag")
     if "WHICH_GA4_ID" not in cj: fail("consent-id")
+    if "WHICH_CF_BEACON" not in cj: fail("consent-beacon-id")
+    if "globalPrivacyControl" not in cj: fail("consent-gpc")
+    if "page_location" not in cj: fail("consent-page-location")
+    if ">Reject<" not in cj and "Reject</button>" not in cj: fail("consent-reject-label")
     for signal in ("ad_storage", "ad_user_data", "ad_personalization", "analytics_storage"):
         if signal not in cj: fail("consent-v2 " + signal)
     if 'analytics_storage: "denied"' not in cj: fail("consent-default")
+    if "static.cloudflareinsights.com/beacon.min.js" not in cj: fail("consent-missing-beacon")
+if LAUNCH:
+    meth = open(os.path.join(ROOT, "methodology/index.html"), encoding="utf-8").read()
+    if "CC BY-SA" not in meth and "creativecommons.org/licenses/by-sa/4.0" not in meth:
+        fail("methodology missing CC BY-SA notice")
+    disc = open(os.path.join(ROOT, "disclaimer/index.html"), encoding="utf-8").read()
+    if "not a guarantee" not in disc and "not guarantees" not in disc:
+        fail("disclaimer missing no-guarantee language")
 print("files", len(files), "venues", len(venue_hrefs), "launch" if LAUNCH else "noindex", "issues", bad)
 sys.exit(1 if bad else 0)

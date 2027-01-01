@@ -70,5 +70,7 @@ footer.site a{color:#f0c98a}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #cookie-banner{position:fixed;right:1rem;bottom:1rem;z-index:30;max-width:22rem;background:#fffdf8;color:var(--ink);border:2px solid var(--field);border-radius:10px;padding:.75rem .9rem;box-shadow:0 8px 24px rgba(22,56,44,.18)}
 #cookie-banner p{margin:.15rem 0 .55rem;font-size:.92rem}
-#cookie-banner .btn{margin:.15rem .35rem .15rem 0}
+#cookie-banner .btnrow{margin:.35rem 0 0;gap:.5rem}
+#cookie-banner .btn{margin:0;min-width:6.5rem}
+.license-note{font-size:.92rem;line-height:1.45;border-left:3px solid var(--sun);padding:.55rem .75rem;margin:0.85rem 0;background:#fff8ea}
 @media (max-width:640px){#cookie-banner{left:.75rem;right:.75rem;max-width:none}}
